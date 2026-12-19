@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mika Santos · Host & Creator</title>
+<meta name="description" content="Event host, content creator and speaker. Sample personal brand demo by SetupGo SiteCraft.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Syne:wght@800&display=swap">
+<style>
+/* VOICE: a creative's portfolio at night: quiet, confident, one warm gold voice
+   IDEA: a screening room: portrait under a spotlight, a showreel that plays, a reel of work
+   PICTURE: round portrait with a slowly turning gold ring; an auto-playing animated showreel below
+   COLOUR and TYPE: charcoal #161616, panels #232323, white text, gold #ffd27f for name and accents; Barlow + Inter
+   LAYOUT: centered hero, client marquee, showreel player, work grid with animated thumbs, about, rates, booking */
+:root{color-scheme:dark;--bg:#161616;--pn:#232323;--pn2:#2c2c2c;--ink:#f3f3f3;--mu:#a6a6a6;--g:#ffd27f;--ln:#ffffff17}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Barlow,system-ui,sans-serif;font-weight:500;line-height:1.05;margin:0}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.demo{background:#000;color:#bdbdbd;font-size:13px;text-align:center;padding:6px 12px}
+nav{position:sticky;top:0;z-index:30;background:#161616e6;backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.logo{font:800 30px/1 Syne,sans-serif;letter-spacing:-.04em;text-decoration:none;display:flex;gap:2px}
+.logo span{display:inline-block;background:#fff;color:#161616;padding:2px 5px;transform:skew(-8deg)}
+.logo span:nth-child(2){background:none;color:#fff;border:2px solid #fff}
+.menuBtn{background:none;border:0;font:400 20px Barlow;cursor:pointer;min-height:44px;padding:0 6px;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--g);color:#1a1405;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}.btn.gh{background:transparent;color:#fff;border:1.5px solid #ffffff55}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+/* menu overlay */
+.mo{position:fixed;inset:0;z-index:50;background:#0f0f0f;display:flex;flex-direction:column;justify-content:center;padding:0 max(8vw,24px);clip-path:circle(0 at calc(100% - 50px) 40px);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.mo.on{clip-path:circle(150% at calc(100% - 50px) 40px);visibility:visible}
+.mo a{font:500 clamp(40px,8vw,84px)/1.15 Barlow;text-decoration:none;color:#fff;opacity:0;transform:translateY(30px);transition:.5s;display:block;width:max-content}
+.mo.on a{opacity:1;transform:none}.mo a:hover{color:var(--g)}
+.mo.on a:nth-child(2){transition-delay:.25s}.mo.on a:nth-child(3){transition-delay:.32s}.mo.on a:nth-child(4){transition-delay:.39s}.mo.on a:nth-child(5){transition-delay:.46s}
+.mo .x{position:absolute;top:18px;right:max(5vw,18px);background:none;border:0;color:#fff;font:400 20px Barlow;min-height:44px;cursor:pointer}
+/* hero */
+.hero{text-align:center;padding:clamp(40px,7vw,90px) 0 clamp(30px,5vw,60px)}
+.pf{position:relative;width:clamp(190px,24vw,260px);aspect-ratio:1;margin:0 auto 26px}
+.pf .ring{position:absolute;inset:-14px;border-radius:50%;border:2px dashed #ffd27f88;animation:spin 24s linear infinite}
+.pf svg.face{position:relative;width:100%;height:100%;border-radius:50%;background:#fff;animation:float 6s ease-in-out infinite}
+h1{font-size:clamp(56px,10vw,120px);color:var(--g);letter-spacing:-.01em}
+.hl .ch{display:inline-block;opacity:0;transform:translateY(.5em);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.2s + var(--i)*45ms)}
+.sub{font:400 clamp(19px,2.1vw,24px)/1.45 Barlow;color:#e6e6e6;max-width:30em;margin:16px auto 6px;opacity:0;animation:fade .9s .9s forwards}
+.now{font-size:15px;color:var(--mu);min-height:1.6em;opacity:0;animation:fade .9s 1.2s forwards}.now b{color:#fff;font-weight:500}
+.now b::after{content:'';display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.15em;background:var(--g);animation:bl 1s steps(1) infinite}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px;opacity:0;animation:fade .9s 1.4s forwards}
+/* marquee */
+.mq{overflow:hidden;padding:36px 0;border-block:1px solid var(--ln);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq .tr{display:flex;gap:70px;width:max-content;animation:mq 28s linear infinite;align-items:center}
+.mq:hover .tr{animation-play-state:paused}
+.wm{font-size:40px;white-space:nowrap;color:#fff;opacity:.9}
+.w1{font:700 40px Barlow;letter-spacing:-.02em}.w2{font:400 44px 'DM Serif Display'}.w3{font:800 34px Syne;letter-spacing:-.04em}.w4{font:italic 400 42px 'DM Serif Display'}.w5{font:600 36px Inter;letter-spacing:.12em}.w6{font:500 40px Barlow}
+/* sections */
+section{padding:clamp(56px,7vw,100px) 0}
+h2{font-size:clamp(36px,5vw,58px);margin-bottom:10px}h2 em{font-style:normal;color:var(--g)}
+.lead{color:var(--mu);max-width:40em;margin:0 0 28px;font-size:17px}
+/* showreel */
+.reel{position:relative;background:var(--pn);border-radius:6px;overflow:hidden;aspect-ratio:16/9;max-height:78vh;width:100%}
+.reel .sc{position:absolute;inset:0;opacity:0;transition:opacity .8s}.reel .sc.on{opacity:1}
+.reel svg{width:100%;height:100%;display:block}
+.segs{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:6px;z-index:3}
+.segs i{flex:1;height:3px;background:#ffffff40;border-radius:2px;overflow:hidden}.segs i b{display:block;height:100%;width:0;background:#fff}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 18px;background:linear-gradient(transparent,#000c);display:flex;align-items:flex-end;gap:14px;z-index:3}
+.cap div{margin-right:auto}.cap small{color:var(--g);font-weight:600;font-size:13px}.cap h3{font-size:clamp(20px,2.6vw,30px)}
+.cb{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#161616;cursor:pointer;display:grid;place-items:center;flex:none}
+.cb.s{background:#ffffff26;color:#fff}
+.badge{position:absolute;top:30px;right:20px;z-index:3;width:84px;height:84px;border-radius:50%;background:#fff;color:#161616;display:grid;place-items:center;font:800 15px Syne;letter-spacing:-.03em;animation:pulse 3s ease-in-out infinite}
+/* work grid */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff33;background:none;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:#161616;border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.card{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}
+.th{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--pn);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.th svg{position:absolute;inset:0;width:100%;height:100%}
+.card:hover .th{transform:scale(.97)}
+.card .meta{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px;color:var(--mu)}
+.card h3{font:500 22px Barlow;margin-top:2px}
+.play{position:absolute;left:14px;bottom:14px;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:2;transition:transform .3s}.card:hover .play{transform:scale(1.15)}
+.dur{position:absolute;right:12px;bottom:14px;background:#000a;font-size:12px;padding:3px 8px;border-radius:4px;z-index:2}
+.paused *,.paused{animation-play-state:paused!important}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.about p{font-size:18px;color:#cfcfcf;margin:0 0 14px}
+.st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ln);border-radius:6px;overflow:hidden}
+.st div{background:var(--bg);padding:26px 20px}
+.st b{display:block;font:500 clamp(36px,5vw,56px)/1 Barlow;color:var(--g)}.st span{color:var(--mu);font-size:14px}
+/* rates */
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.pkg{background:var(--pn);border-radius:6px;padding:24px;border:1px solid transparent;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;color:inherit;transition:border-color .3s,transform .3s}
+.pkg:hover{transform:translateY(-4px)}.pkg[aria-pressed=true]{border-color:var(--g)}
+.pkg h3{font-size:26px}.pkg .from{color:var(--mu);font-size:14px}.pkg .from b{color:var(--g);font:500 30px Barlow;display:block}
+.pkg ul{margin:8px 0 0;padding-left:18px;color:#cfcfcf;font-size:15px}
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.box{background:var(--pn);border-radius:6px;padding:24px}
+label{display:block;font-size:13px;color:var(--mu);margin:0 0 4px;font-weight:500}
+select,input[type=text],input[type=email],input[type=date],textarea{width:100%;min-height:48px;font-size:16px;padding:10px 14px;border-radius:6px;border:1px solid #ffffff26;background:#1b1b1b}
+textarea{min-height:96px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--g);min-height:34px}
+.ck{display:flex;gap:10px;align-items:center;font-size:15px;margin:8px 0;color:var(--ink)}.ck input{width:20px;height:20px;accent-color:var(--g)}
+.f{margin-bottom:14px}
+.res{background:var(--g);color:#1a1405;border-radius:6px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.big{font:500 clamp(44px,6vw,68px)/1 Barlow;white-space:nowrap}
+.rows{margin-top:16px;border-top:1px solid #1a140533}.rows div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #1a140522;font-size:15px}.rows b{white-space:nowrap}
+.fine{font-size:13px;opacity:.75;margin-top:12px}
+.res .btn{background:#161616;color:#fff;margin-top:14px;align-self:flex-start}
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px}
+.info p{margin:0 0 14px}.info b{display:block;font-size:13px;color:var(--mu);font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ok{display:none;margin-top:14px;background:#2f2a1c;color:var(--g);border-radius:6px;padding:14px}.ok.on{display:block}
+footer{border-top:1px solid var(--ln);color:var(--mu);padding:30px 0;font-size:14px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* player modal */
+.ov{position:fixed;inset:0;background:#000d;z-index:60;display:none;place-items:center;padding:16px}.ov.on{display:grid}
+.md{background:var(--pn);border-radius:8px;max-width:860px;width:100%;max-height:94vh;overflow:auto;animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+.scr{position:relative;aspect-ratio:16/9;background:#000}.scr svg{width:100%;height:100%;display:block}
+.ctl{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#111}
+.prog{flex:1;height:5px;background:#ffffff26;border-radius:3px;overflow:hidden;cursor:pointer}.prog b{display:block;height:100%;width:0;background:var(--g)}
+.tm{font-size:13px;color:var(--mu);white-space:nowrap}
+.md .in{padding:20px 22px 24px}.md .in p{color:#cfcfcf}
+.md .xx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer;z-index:3}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* svg scene motion */
+.bob{animation:bob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.sw{animation:sweep 5s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+.sw2{animation:sweep 6s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:top center}
+.cf{animation:cf 4s linear infinite}
+.blink{animation:bl 1.2s steps(1) infinite}
+.eq{animation:eq .9s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.up{animation:up 3s ease-in infinite;opacity:0}
+.talk{animation:talk .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.wave{animation:wv 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:left bottom}
+.sl{opacity:0;animation:slides 9s infinite}
+.tilt{animation:tilt 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.spark{animation:spark 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.pan{animation:pan 12s linear infinite}
+@keyframes rise{to{opacity:1;transform:none}}@keyframes fade{to{opacity:1}}@keyframes bl{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes mq{to{transform:translateX(-50%)}}@keyframes pulse{50%{transform:scale(1.06)}}@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+@keyframes bob{50%{transform:translateY(-6px)}}@keyframes sweep{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@keyframes cf{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(420px) rotate(540deg)}}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes up{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-140px) scale(1.2)}}
+@keyframes talk{to{transform:scaleY(.25)}}@keyframes wv{50%{transform:rotate(-18deg)}}
+@keyframes slides{0%,5%{opacity:0}8%,30%{opacity:1}33%,100%{opacity:0}}
+@keyframes tilt{50%{transform:rotate(-6deg) translateY(-6px)}}@keyframes spark{50%{transform:scale(1.5) rotate(45deg);opacity:.5}}
+@keyframes pan{to{transform:translateX(-160px)}}
+@media(max-width:860px){.about,.est,.ct{grid-template-columns:1fr}.pk{grid-template-columns:1fr}.badge{width:64px;height:64px;font-size:12px;top:26px}}
+@media(max-width:520px){.two{grid-template-columns:1fr}.cap{padding:40px 14px 12px}.cap .cb.s{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ch,.rv,.sub,.now,.hero .row{opacity:1!important;transform:none!important}.sl:first-of-type{opacity:1}}
+</style>
+</head>
+<body>
+<div class="demo">Sample demo website made with SetupGo SiteCraft. Mika Santos and the client names are made up; all details are placeholders.</div>
+<nav><div class="wrap">
+ <a class="logo" href="#top" aria-label="Mika Santos home"><span>m</span><span>s</span></a>
+ <button class="menuBtn" type="button" id="menuBtn" aria-expanded="false">Menu</button>
+</div></nav>
+<div class="mo" id="mo" aria-hidden="true">
+ <button class="x" type="button" id="menuX">Close</button>
+ <a href="#reel">Showreel</a><a href="#work">Work</a><a href="#about">About</a><a href="#rates">Rates</a><a href="#book">Book Mika</a>
+</div>
+
+<header class="hero" id="top"><div class="wrap">
+ <div class="pf"><span class="ring"></span>
+  <svg class="face" viewBox="0 0 200 200" role="img" aria-label="Illustrated portrait of Mika">
+   <defs><clipPath id="cc"><circle cx="100" cy="100" r="100"/></clipPath></defs>
+   <g clip-path="url(#cc)">
+    <rect width="200" height="200" fill="#fff"/>
+    <path d="M30 210 Q32 150 100 142 Q170 150 172 210Z" fill="#1c1c1c"/>
+    <rect x="88" y="118" width="24" height="30" rx="10" fill="#bdbdbd"/>
+    <path d="M52 92 Q46 34 100 32 Q156 34 150 96 Q160 130 146 160 L132 120 Q140 80 120 66 Q90 80 64 78 Q60 110 70 150 L54 160 Q40 130 52 92Z" fill="#2a2a2a"/>
+    <ellipse cx="100" cy="92" rx="38" ry="44" fill="#d2d2d2"/>
+    <path d="M62 80 Q78 54 104 58 Q128 56 140 82 Q120 70 100 74 Q80 70 62 80Z" fill="#2a2a2a"/>
+    <ellipse cx="86" cy="94" rx="4" ry="5" fill="#222"/><ellipse cx="114" cy="94" rx="4" ry="5" fill="#222"/>
+    <path d="M80 84 q6 -4 12 0M108 84 q6 -4 12 0" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M88 114 Q100 124 112 114" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="62" cy="100" r="4" fill="#ffd27f"/><circle cx="138" cy="100" r="4" fill="#ffd27f"/>
+   </g>
+  </svg>
+ </div>
+ <h1><span class="hl">Mika Santos</span></h1>
+ <p class="sub">Event host, content creator and speaker, making events, brands and stories feel alive across Luzon.</p>
+ <p class="now">Currently <b id="now"></b></p>
+ <div class="row"><a class="btn" href="#reel">Watch showreel</a><a class="btn gh" href="#book">Book Mika</a></div>
+</div></header>
+
+<div class="mq" aria-label="Clients"><div class="tr" id="mq"></div></div>
+
+<section id="reel"><div class="wrap">
+ <h2 class="rv">Showreel <em>2026</em></h2>
+ <p class="lead rv">Highlights from this year's stages, shoots and talks. Plays on its own; use the controls to pause or skip.</p>
+ <div class="reel rv" id="reelBox">
+  <div class="segs" id="segs"></div>
+  <span class="badge" id="rBadge">LIVE</span>
+  <div id="reelSc"></div>
+  <div class="cap"><div><small id="rTag"></small><h3 id="rTitle"></h3></div>
+   <button class="cb s" type="button" id="rPrev" aria-label="Previous clip"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+   <button class="cb" type="button" id="rPlay" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" id="rIcon"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+   <button class="cb s" type="button" id="rNext" aria-label="Next clip"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div>
+ </div>
+</div></section>
+
+<section id="work" style="padding-top:0"><div class="wrap">
+ <h2 class="rv">Selected <em>work</em></h2>
+ <p class="lead rv">Every thumbnail is moving. Tap one to play it.</p>
+ <div class="chips" role="group" aria-label="Filter work" id="chips"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+ <div>
+  <h2 class="rv">A little <em>about me</em></h2>
+  <p class="rv">I started as a campus emcee, then moved to radio and online shows. Today I host corporate events, weddings and product launches, and I create everyday content about food, travel and small businesses.</p>
+  <p class="rv">My style is warm and quick on my feet. I prepare with every client so the program runs on time and every guest feels included, in English or Taglish.</p>
+ </div>
+ <div class="st rv">
+  <div><b data-n="250" data-s="+">0</b><span>Events hosted</span></div>
+  <div><b data-n="120" data-s="K">0</b><span>Followers</span></div>
+  <div><b data-n="40" data-s="+">0</b><span>Brand collaborations</span></div>
+  <div><b data-n="8" data-s=" yrs">0</b><span>On stage and camera</span></div>
+ </div>
+</div></section>
+
+<section id="rates" style="background:#111"><div class="wrap">
+ <h2 class="rv">Work <em>with me</em></h2>
+ <p class="lead rv">Pick a package, then get a quick estimate for your event or campaign.</p>
+ <div class="pk" id="pk"></div>
+ <div class="est">
+  <div class="box rv" id="opts"></div>
+  <div class="res rv"><div id="rlabel">Estimated rate</div><div class="big" id="tot">₱0</div><div class="rows" id="rows"></div>
+   <p class="fine">Starting estimate only. Final rate depends on the date, venue and scope.</p><a class="btn" href="#book">Send as an inquiry</a></div>
+ </div>
+</div></section>
+
+<section id="book"><div class="wrap ct">
+ <div class="info rv">
+  <h2>Let's make it <em>happen</em></h2>
+  <p class="lead">Tell me about your event or brand. I reply to every inquiry within two working days.</p>
+  <p><b>Bookings</b>book@mikasantos.ph</p><p><b>Text</b>0917 123 4567</p><p><b>Based in</b>Santa Rosa, Laguna</p>
+ </div>
+ <form class="box rv" id="form">
+  <div class="two"><div class="f"><label for="fN">Your name</label><input type="text" id="fN" required autocomplete="name"></div><div class="f"><label for="fE">Email</label><input type="email" id="fE" required autocomplete="email"></div></div>
+  <div class="two"><div class="f"><label for="fS">Service</label><select id="fS"></select></div><div class="f"><label for="fD">Event or launch date</label><input type="date" id="fD"></div></div>
+  <div class="f"><label for="fM">Tell me more</label><textarea id="fM" placeholder="Type of event, venue, number of guests, or your campaign idea"></textarea></div>
+  <button class="btn" type="submit" style="width:100%">Send inquiry</button>
+  <div class="ok" id="ok" role="status"></div>
+ </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Mika Santos · sample demo</span><span>Built with SetupGo SiteCraft</span></div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="md" id="md">
+ <div class="scr" id="scr"><button class="xx" type="button" id="xx" aria-label="Close">×</button><div id="scrIn"></div></div>
+ <div class="ctl"><button class="cb" type="button" id="pPlay" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" id="pIcon"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><div class="prog" id="prog"><b id="pb"></b></div><span class="tm" id="tm">0:00 / 0:08</span></div>
+ <div class="in"><small style="color:var(--g);font-weight:600" id="mdC"></small><h3 id="mdT" style="font-size:30px;margin:4px 0 8px"></h3><p id="mdD"></p><a class="btn" href="#book" id="mdBook">Book something similar</a></div>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const peso=n=>'₱'+Math.round(n).toLocaleString('en-PH');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAUSE='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>',PLAY='<path d="M7 4v16l13-8z"/>';
+
+/* ---------- animated scenes ---------- */
+const person=(x,y,s,top,mic)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="bob"><path d="M-40 120 Q-40 50 0 46 Q40 50 40 120Z" fill="${top}"/><circle cx="0" cy="18" r="24" fill="#d2d2d2"/><path d="M-26 14 Q-26 -12 0 -12 Q28 -12 26 16 Q14 2 -26 14Z" fill="#2a2a2a"/><rect x="-7" y="26" width="14" height="5" rx="2.5" fill="#333" class="talk"/>${mic?`<g class="wave"><path d="M30 84 Q58 64 48 40" stroke="${top}" stroke-width="13" fill="none" stroke-linecap="round"/><rect x="43" y="12" width="9" height="30" rx="4" fill="#111"/><circle cx="47" cy="12" r="9" fill="#555"/></g>`:''}</g></g>`;
+const crowd=(n,y,c)=>Array.from({length:n},(_,i)=>`<g class="bob" style="animation-delay:${-(i*.37)%2}s"><circle cx="${20+i*(600/n)}" cy="${y}" r="20" fill="${c}"/><path d="M${-6+i*(600/n)} ${y+46} Q${-6+i*(600/n)} ${y+16} ${20+i*(600/n)} ${y+16} Q${46+i*(600/n)} ${y+16} ${46+i*(600/n)} ${y+46}Z" fill="${c}"/></g>`).join('');
+const confetti=n=>Array.from({length:n},(_,i)=>`<rect class="cf" x="${(i*83)%600}" y="0" width="8" height="13" rx="2" fill="${['#ffd27f','#fff','#ff8a65','#7ad3c7'][i%4]}" style="animation-delay:${-(i*.61)%4}s;animation-duration:${3+(i%3)}s"/>`).join('');
+function scene(k,acc){
+ acc=acc||'#ffd27f';
+ if(k==='stage')return`<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="#1d1d1d"/>
+  <path class="sw" d="M200 -10 L240 -10 L330 300 L110 300Z" fill="${acc}" opacity=".18"/><path class="sw2" d="M380 -10 L420 -10 L500 300 L290 300Z" fill="#fff" opacity=".1"/>
+  <rect y="250" width="600" height="90" fill="#111"/><rect x="150" y="236" width="300" height="16" rx="3" fill="#2a2a2a"/>
+  ${person(300,124,1,acc,1)}${crowd(9,290,'#0a0a0a')}${confetti(14)}</svg>`;
+ if(k==='video')return`<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="#202020"/>
+  <g class="pan" opacity=".5">${Array.from({length:8},(_,i)=>`<rect x="${i*160}" y="40" width="120" height="260" rx="10" fill="#2a2a2a"/>`).join('')}</g>
+  <rect x="215" y="22" width="170" height="300" rx="22" fill="#0e0e0e"/><rect x="225" y="34" width="150" height="276" rx="14" fill="${acc}" opacity=".9"/>
+  <g clip-path="none">${person(300,160,.9,'#1c1c1c',0)}</g>
+  <circle cx="246" cy="54" r="6" fill="#ff4d4d" class="blink"/><text x="258" y="59" font-size="13" font-family="Inter" font-weight="600" fill="#111">REC</text>
+  ${[0,1,2,3].map(i=>`<path class="up" style="animation-delay:${i*.75}s" transform="translate(${410+i*14} 270)" d="M0 6 C0 -4 14 -4 14 6 C14 -4 28 -4 28 6 C28 16 14 24 14 28 C14 24 0 16 0 6Z" fill="#ff6b81"/>`).join('')}
+  <g transform="translate(90 250)">${[0,1,2,3,4,5].map(i=>`<rect class="eq" style="animation-delay:${i*.13}s" x="${i*14}" y="0" width="9" height="46" rx="3" fill="#fff" opacity=".8"/>`).join('')}</g></svg>`;
+ if(k==='brand')return`<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="#1b1b1b"/>
+  <circle cx="420" cy="170" r="130" fill="${acc}" opacity=".14"/>
+  <g class="tilt"><rect x="360" y="90" width="120" height="160" rx="10" fill="#f3f3f3"/><rect x="376" y="110" width="88" height="70" rx="8" fill="${acc}"/><rect x="376" y="196" width="70" height="10" rx="5" fill="#333"/><rect x="376" y="214" width="46" height="8" rx="4" fill="#999"/></g>
+  ${[[340,80],[500,110],[470,270]].map(([x,y],i)=>`<path class="spark" style="animation-delay:${i*.6}s" d="M${x} ${y-12} L${x+4} ${y-4} L${x+12} ${y} L${x+4} ${y+4} L${x} ${y+12} L${x-4} ${y+4} L${x-12} ${y} L${x-4} ${y-4}Z" fill="#fff"/>`).join('')}
+  ${person(200,120,1.05,'#2f2f2f',1)}
+  <g class="tilt" style="animation-delay:-1s"><rect x="470" y="40" width="96" height="40" rx="20" fill="#fff"/><text x="518" y="66" text-anchor="middle" font-size="16" font-weight="700" font-family="Inter" fill="#111">NEW</text></g></svg>`;
+ return`<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="#1e1e1e"/>
+  <rect x="250" y="40" width="300" height="170" rx="8" fill="#f3f3f3"/>
+  <g class="sl" style="animation-delay:0s"><rect x="272" y="62" width="160" height="18" rx="5" fill="#111"/><rect x="272" y="94" width="230" height="10" rx="5" fill="#999"/><rect x="272" y="114" width="200" height="10" rx="5" fill="#999"/><circle cx="500" cy="160" r="26" fill="${acc}"/></g>
+  <g class="sl" style="animation-delay:3s">${[0,1,2,3,4].map(i=>`<rect x="${284+i*48}" y="${190-(i+1)*24}" width="30" height="${(i+1)*24}" rx="4" fill="${i===4?acc:'#555'}"/>`).join('')}</g>
+  <g class="sl" style="animation-delay:6s"><text x="400" y="138" text-anchor="middle" font-size="40" font-weight="700" font-family="Barlow" fill="#111">Thank you!</text></g>
+  <rect x="395" y="210" width="10" height="40" fill="#333"/>
+  ${person(140,110,1,acc,1)}${crowd(10,290,'#0b0b0b')}</svg>`;
+}
+/* ---------- marquee ---------- */
+const CL=[['w1','Kape Nova'],['w2','harbor.'],['w3','ORBITLY'],['w4','Lumen & Co'],['w5','TANIM'],['w6','bayside events']];
+$('#mq').innerHTML=[...CL,...CL].map(c=>`<span class="wm ${c[0]}">${esc(c[1])}</span>`).join('');
+/* ---------- menu ---------- */
+const mo=$('#mo');const setMenu=on=>{mo.classList.toggle('on',on);mo.setAttribute('aria-hidden',!on);$('#menuBtn').setAttribute('aria-expanded',on);if(on)$('#menuX').focus()};
+$('#menuBtn').addEventListener('click',()=>setMenu(true));$('#menuX').addEventListener('click',()=>setMenu(false));
+mo.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+/* ---------- showreel ---------- */
+const R=[['stage','Year-end party · 600 guests','Hosting'],['video','Weekend food trip series','Videos'],['brand','Coffee brand launch','Brand collabs'],['talk','Confidence on camera workshop','Talks']];
+const DUR=5200;
+$('#reelSc').innerHTML=R.map((r,i)=>`<div class="sc${i?'':' on'}">${scene(r[0])}</div>`).join('');
+$('#segs').innerHTML=R.map(()=>'<i><b></b></i>').join('');
+const scs=[...document.querySelectorAll('#reelSc .sc')],bars=[...document.querySelectorAll('#segs b')];
+let ri=0,rt=0,rPlaying=true,last=performance.now(),inView=true;
+function showClip(i){ri=(i+R.length)%R.length;rt=0;scs.forEach((s,j)=>s.classList.toggle('on',j===ri));bars.forEach((b,j)=>b.style.width=j<ri?'100%':'0');$('#rTitle').textContent=R[ri][1];$('#rTag').textContent=R[ri][2];$('#rBadge').textContent=['LIVE','VLOG','LAUNCH','TALK'][ri]}
+function setReel(p){rPlaying=p;$('#rIcon').innerHTML=p?PAUSE:PLAY;$('#rPlay').setAttribute('aria-label',p?'Pause':'Play');$('#reelBox').classList.toggle('paused',!p)}
+$('#rPlay').addEventListener('click',()=>setReel(!rPlaying));$('#rNext').addEventListener('click',()=>showClip(ri+1));$('#rPrev').addEventListener('click',()=>showClip(ri-1));
+/* ---------- work ---------- */
+const WORK=[
+ {c:'Events',k:'stage',n:'Year-end party for a tech company',d:'Three-hour program for 600 employees: games, awards and a live band segment.',t:'0:08',acc:'#ffd27f'},
+ {c:'Events',k:'stage',n:'Garden wedding reception',d:'Bilingual hosting for 150 guests, coordinated with the couple and the planner.',t:'0:08',acc:'#ff8a65'},
+ {c:'Videos',k:'video',n:'Weekend food trip series',d:'Six-episode series visiting family-run eateries around Laguna.',t:'0:08',acc:'#ffd27f'},
+ {c:'Videos',k:'video',n:'Small business spotlight',d:'Short videos telling the stories of local shop owners.',t:'0:08',acc:'#7ad3c7'},
+ {c:'Brand collabs',k:'brand',n:'Coffee brand launch',d:'Launch-day hosting and three sponsored posts with a giveaway.',t:'0:08',acc:'#c8a27a'},
+ {c:'Talks',k:'talk',n:'Confidence on camera',d:'A 90-minute workshop for students on speaking and presenting.',t:'0:08',acc:'#ffd27f'}
+];
+const cats=['All',...new Set(WORK.map(w=>w.c))];let cat='All';
+$('#chips').innerHTML=cats.map(c=>`<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+const thumbIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)),{threshold:.1});
+function renderWork(){const g=$('#grid');g.innerHTML=WORK.map((w,i)=>[w,i]).filter(([w])=>cat==='All'||w.c===cat).map(([w,i])=>`<button type="button" class="card rv in" data-i="${i}"><div class="th">${scene(w.k,w.acc)}<span class="play"><svg width="16" height="16" viewBox="0 0 24 24" fill="#161616">${PLAY}</svg></span><span class="dur">${w.t}</span></div><div class="meta"><span>${esc(w.c)}</span><span>2026</span></div><h3>${esc(w.n)}</h3></button>`).join('');g.querySelectorAll('.th').forEach(t=>thumbIO.observe(t))}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderWork()});
+/* ---------- player ---------- */
+const ov=$('#ov'),LEN=8000;let pt=0,pPlaying=false,lastF;
+const fmt=ms=>'0:'+String(Math.floor(ms/1000)).padStart(2,'0');
+function setP(p){pPlaying=p;$('#pIcon').innerHTML=p?PAUSE:PLAY;$('#pPlay').setAttribute('aria-label',p?'Pause':'Play');$('#scr').classList.toggle('paused',!p)}
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const w=WORK[c.dataset.i];lastF=c;
+ $('#scrIn').innerHTML=scene(w.k,w.acc);$('#mdC').textContent=w.c;$('#mdT').textContent=w.n;$('#mdD').textContent=w.d;pt=0;setP(true);setReel(false);ov.classList.add('on');$('#pPlay').focus()});
+const closeP=()=>{ov.classList.remove('on');setP(false);lastF&&lastF.focus()};
+$('#xx').addEventListener('click',closeP);ov.addEventListener('click',e=>{if(e.target===ov)closeP()});$('#mdBook').addEventListener('click',()=>{ov.classList.remove('on');setP(false)});
+$('#pPlay').addEventListener('click',()=>setP(!pPlaying));
+$('#prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();pt=LEN*(e.clientX-r.left)/r.width});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ov.classList.contains('on'))closeP();else if(mo.classList.contains('on'))setMenu(false)}});
+/* ---------- clock for reel + player ---------- */
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+new IntersectionObserver(es=>{inView=es[0].isIntersecting}).observe($('#reelBox'));
+function tick(now){const dt=now-last;last=now;
+ if(rPlaying&&inView&&!reduced){rt+=dt;bars[ri].style.width=Math.min(100,rt/DUR*100)+'%';if(rt>=DUR)showClip(ri+1)}
+ if(pPlaying&&ov.classList.contains('on')){pt=(pt+dt)%LEN;$('#pb').style.width=pt/LEN*100+'%';$('#tm').textContent=fmt(pt)+' / '+fmt(LEN)}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+/* ---------- packages ---------- */
+const PK=[
+ {id:'host',n:'Event hosting',from:15000,base:3,max:10,lbl:'Program length (hours)',inc:['Pre-event call and script review','Bilingual hosting (English / Taglish)','Games and audience interaction'],add:[['Travel outside Laguna',3000],['Rehearsal day',5000],['Attire styling',2500]],rate:3500,unit:'hour'},
+ {id:'content',n:'Sponsored content',from:8000,base:3,max:12,lbl:'Number of posts or videos',inc:['Concept and script','Shooting and editing','Posting on two platforms'],add:[['Extra platform',2000],['Raw footage for your use',3000],['Live selling session',6000]],rate:8000,unit:'post'},
+ {id:'talk',n:'Talk or workshop',from:12000,base:1,max:6,lbl:'Number of sessions',inc:['Session tailored to your group','Slides and handouts','Q&A and activities'],add:[['Travel outside Laguna',3000],['Recorded version',4000],['Follow-up coaching hour',2500]],rate:12000,unit:'session'}
+];
+let sel=PK[0],qty=sel.base,adds=new Set();
+$('#fS').innerHTML=PK.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')+'<option value="other">Something else</option>';
+function renderPk(){$('#pk').innerHTML=PK.map(p=>`<button type="button" class="pkg" data-id="${p.id}" aria-pressed="${p===sel}"><h3>${esc(p.n)}</h3><div class="from">from <b>${peso(p.from)}</b></div><ul>${p.inc.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></button>`).join('');
+ $('#opts').innerHTML=`<div class="f"><label for="q">${esc(sel.lbl)}: <b id="qv" style="color:#fff">${qty}</b></label><input type="range" id="q" min="1" max="${sel.max}" value="${qty}"></div><label>Add-ons</label>${sel.add.map((a,i)=>`<label class="ck"><input type="checkbox" data-a="${i}" ${adds.has(i)?'checked':''}> ${esc(a[0])} (+${peso(a[1])})</label>`).join('')}`;calc()}
+function calc(){const base=sel.id==='host'?sel.from+Math.max(0,qty-sel.base)*sel.rate:sel.rate*qty,ad=[...adds].reduce((s,i)=>s+sel.add[i][1],0);
+ $('#rlabel').textContent='Estimated rate · '+sel.n;$('#tot').textContent=peso(base+ad);
+ $('#rows').innerHTML=`<div><span>${qty} ${sel.unit}${qty>1?'s':''}</span><b>${peso(base)}</b></div>`+[...adds].map(i=>`<div><span>${esc(sel.add[i][0])}</span><b>${peso(sel.add[i][1])}</b></div>`).join('');$('#fS').value=sel.id}
+$('#pk').addEventListener('click',e=>{const b=e.target.closest('.pkg');if(!b)return;sel=PK.find(p=>p.id===b.dataset.id);qty=sel.base;adds=new Set();renderPk()});
+$('#opts').addEventListener('input',e=>{if(e.target.id==='q'){qty=+e.target.value;$('#qv').textContent=qty;calc()}else if(e.target.dataset.a!==undefined){const i=+e.target.dataset.a;e.target.checked?adds.add(i):adds.delete(i);calc()}});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const s=$('#fS'),o=$('#ok');o.textContent=`Thank you, ${$('#fN').value.trim()}! Your inquiry for "${s.options[s.selectedIndex].text}" is ready. In the live website it would go to Mika's email or Messenger. This demo doesn't send anything.`;o.classList.add('on')});
+/* ---------- hero text ---------- */
+const hl=$('.hl'),t=hl.textContent;hl.textContent='';let ci=0;t.split(' ').forEach((wd,j)=>{if(j)hl.append(' ');const g=document.createElement('span');g.style.whiteSpace='nowrap';[...wd].forEach(c=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',ci++);s.textContent=c;g.appendChild(s)});hl.appendChild(g)});
+const W=['hosting a year-end party','filming a food series','speaking to students','launching a coffee brand'],nw=$('#now');let k=0;const dly=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{await dly(1400);for(;;){const s=W[k++%W.length];for(let i=1;i<=s.length;i++){nw.textContent=s.slice(0,i);await dly(55)}await dly(2000);for(let i=s.length;i>=0;i--){nw.textContent=s.slice(0,i);await dly(25)}await dly(300)}})();
+/* ---------- reveal + counters ---------- */
+const count=b=>{const n=+b.dataset.n,sf=b.dataset.s,t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/1500);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+sf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('b[data-n]').forEach(count);io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+showClip(0);renderWork();renderPk();if(reduced)setReel(false);
+}
+</script>
+</body>
+</html>

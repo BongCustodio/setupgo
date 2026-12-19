@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laguna Prime Realty</title>
+<meta name="description" content="House and lot, condos and lots across Laguna. Sample real estate demo by SetupGo SiteCraft.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* VOICE: warm, trustworthy local broker: calm, green and golden like Laguna afternoons
+   IDEA: a property brochure come alive: scene, listings, numbers you can work with
+   PICTURE: an illustrated hillside of homes under a late sun, with the search bar laid over it
+   COLOUR and TYPE: leaf green #2f7d4a, field gold #b8963f, soft rice-paper ground; DM Serif Display + DM Sans
+   LAYOUT: hero scene, search, listing grid with filters, loan calculator, services, viewing form */
+:root{color-scheme:light;--bg:#f6f7f1;--sf:#e8ecdf;--pn:#ffffff;--ink:#1e2b1f;--mu:#5b6a59;--a1:#2f7d4a;--a2:#b8963f;--dk:#173d26}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.big{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.demo{background:var(--dk);color:#e9efe4;font-size:13px;text-align:center;padding:6px 12px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #1e2b1f14}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;text-decoration:none;margin-right:auto}
+.mk{width:38px;height:38px;border-radius:11px;background:var(--a1);display:grid;place-items:center}
+.lk{display:flex;gap:20px}.lk a{text-decoration:none;color:var(--mu)}.lk a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--a1);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,background .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#276b3f}.btn.gold{background:var(--a2)}.btn.gh{background:transparent;color:var(--ink);border:1.5px solid #1e2b1f40}
+:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+/* hero */
+.hero{position:relative;padding:clamp(36px,6vw,80px) 0 0;background:linear-gradient(180deg,#fbf3df 0%,var(--bg) 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center}
+.kick{color:var(--a1);font-weight:700;margin-bottom:12px}
+h1{font-size:clamp(42px,6.4vw,78px)}
+.hl .ch{display:inline-block;opacity:0;transform:translateY(.6em) rotate(6deg);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*40ms)}
+.dw{display:block;color:var(--a1);min-height:1.1em}
+.dw::after{content:'';display:inline-block;width:.06em;height:.85em;margin-left:.06em;vertical-align:-.06em;background:var(--a2);animation:bl 1s steps(1) infinite}
+.tag{font-size:clamp(17px,1.6vw,20px);color:var(--mu);max-width:32em;margin:20px 0 0}
+.scene{width:100%;height:auto;display:block}
+.sun{animation:glow 6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.cloud{animation:drift 22s linear infinite}
+.hero .wrap.sw{display:block}
+.search{position:relative;z-index:2;margin:28px auto -44px;background:var(--pn);border-radius:22px;box-shadow:0 30px 60px -30px #173d2666;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;max-width:1000px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px;font-weight:500}
+select,input[type=text],input[type=tel],input[type=date],input[type=number]{width:100%;min-height:48px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid #1e2b1f26;background:var(--bg)}
+section{padding:clamp(56px,7vw,100px) 0}#listings{padding-top:calc(clamp(56px,7vw,100px) + 44px)}.alt{background:var(--sf)}
+h2{font-size:clamp(32px,4.2vw,50px);margin-bottom:10px}
+.lead{color:var(--mu);max-width:42em;margin:0 0 28px;font-size:17px}
+/* listings */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #1e2b1f26;background:var(--pn);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar .sort{margin-left:auto;width:auto}
+.count{color:var(--mu);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+.card{background:var(--pn);border-radius:20px;overflow:hidden;border:1px solid #1e2b1f12;cursor:pointer;transition:transform .35s,box-shadow .35s;text-align:left;padding:0;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 28px 46px -28px #173d2688}
+.ph{position:relative;aspect-ratio:16/10}.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.badge{position:absolute;top:12px;left:12px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.badge.new{background:var(--a2);color:#fff}
+.cb{padding:18px 20px 20px}
+.price{font-size:24px;font-family:'DM Serif Display',serif;color:var(--a1);white-space:nowrap}
+.cb h3{font-family:'DM Sans',sans-serif;font-weight:700;font-size:17px;margin:4px 0 2px}
+.loc{color:var(--mu);font-size:14px}
+.specs{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;border-top:1px solid #1e2b1f14;padding-top:12px}
+.specs span{white-space:nowrap}
+.empty{padding:40px;text-align:center;background:var(--pn);border-radius:20px;color:var(--mu)}
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.box{background:var(--pn);border-radius:22px;padding:24px}
+.box .f{margin-bottom:14px}
+.rng{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
+input[type=range]{width:100%;accent-color:var(--a1);min-height:34px}
+.res{background:var(--dk);color:#eef3ea;border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.big{font-size:clamp(40px,6vw,64px);color:#f3d792;white-space:nowrap}
+.rows{margin-top:18px;border-top:1px solid #ffffff26}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff1a;font-size:15px}
+.rows b{white-space:nowrap}
+.fine{font-size:13px;color:#b9c7b3;margin-top:14px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.sv{background:var(--pn);border-radius:20px;padding:26px}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--sf);display:grid;place-items:center;margin-bottom:16px}
+.sv h3{font-size:24px;margin-bottom:6px}.sv p{margin:0;color:var(--mu)}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.st div{text-align:center;padding:22px 10px;border-top:3px solid var(--a2);background:var(--pn);border-radius:0 0 16px 16px}
+.st b{display:block;font:400 clamp(30px,4vw,44px)/1.1 'DM Serif Display',serif;color:var(--a1)}.st span{font-size:14px;color:var(--mu)}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px}
+.info p{margin:0 0 14px}.info b{display:block;font-size:13px;color:var(--mu);font-weight:500}
+form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+form .f{margin-bottom:14px}
+.ok{display:none;margin-top:14px;background:#e3f1e6;color:#173d26;border-radius:14px;padding:14px}.ok.on{display:block}
+footer{background:var(--dk);color:#c9d6c3;padding:30px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* modal */
+.ov{position:fixed;inset:0;background:#0d1f14a6;z-index:40;display:none;place-items:center;padding:16px}
+.ov.on{display:grid}
+.md{background:var(--pn);border-radius:22px;max-width:720px;width:100%;max-height:92vh;overflow:auto;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+.md .ph{aspect-ratio:16/8}.md .cb{padding:22px 24px 24px}
+.md .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:22px;line-height:1}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.feat div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}.feat b{display:block;font-size:18px}.feat span{font-size:12px;color:var(--mu)}
+.md p{color:var(--mu)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@keyframes rise{to{opacity:1;transform:none}}@keyframes bl{50%{opacity:0}}
+@keyframes glow{50%{transform:scale(1.06)}}@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(620px)}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+@media(max-width:860px){.hero .wrap,.calc,.ct{grid-template-columns:1fr}.lk{display:none}.search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.search .btn{grid-column:1/-1}.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){nav .btn{display:none}.search,form .two{grid-template-columns:1fr}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .sort{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ch,.rv{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Sample demo website made with SetupGo SiteCraft. Listings, prices and contact details are placeholders.</div>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><span class="mk"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="#fff"/><circle cx="18" cy="6" r="2.2" fill="#f3d792"/></svg></span>Laguna Prime Realty</a>
+ <div class="lk"><a href="#listings">Listings</a><a href="#loan">Loan calculator</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+ <a class="btn" href="#contact">Book a viewing</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <div class="kick">House & lot · Condos · Lots in Laguna</div>
+  <h1><span class="hl">Find your</span><span class="dw" aria-live="polite"></span></h1>
+  <p class="tag">Licensed brokers who know South Luzon. We guide you from the first viewing to the title in your name, with help on bank and Pag-IBIG financing.</p>
+ </div>
+ <svg class="scene" viewBox="0 0 600 420" role="img" aria-label="Illustration of homes on a green hillside under a setting sun">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde7b8"/><stop offset="1" stop-color="#fbf3df" stop-opacity="0"/></linearGradient>
+   <radialGradient id="sunG"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2a93b"/></radialGradient>
+   <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb069"/><stop offset="1" stop-color="#4f8f4f"/></linearGradient>
+   <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a54"/><stop offset="1" stop-color="#2f7d4a"/></linearGradient>
+   <g id="tree"><rect x="-3" y="0" width="6" height="22" rx="2" fill="#6b4a2f"/><circle cx="0" cy="-8" r="16" fill="#2b6b3e"/><circle cx="-6" cy="-14" r="8" fill="#3f8a54" opacity=".8"/></g>
+  </defs>
+  <rect width="600" height="300" rx="28" fill="url(#sky)"/>
+  <circle class="sun" cx="450" cy="120" r="62" fill="url(#sunG)"/>
+  <g class="cloud" opacity=".85"><ellipse cx="60" cy="70" rx="46" ry="14" fill="#fff"/><ellipse cx="86" cy="60" rx="26" ry="14" fill="#fff"/></g>
+  <path d="M0 250 Q150 170 300 220 T600 200 V420 H0Z" fill="url(#h1)"/>
+  <!-- condo tower -->
+  <g><rect x="380" y="110" width="78" height="150" rx="6" fill="#e9eee2"/><rect x="380" y="110" width="20" height="150" fill="#d3dccb"/>
+   <g fill="#9cc3d5">
+    <rect x="408" y="124" width="14" height="12" rx="2"/><rect x="430" y="124" width="14" height="12" rx="2"/><rect x="408" y="146" width="14" height="12" rx="2"/><rect x="430" y="146" width="14" height="12" rx="2"/><rect x="408" y="168" width="14" height="12" rx="2"/><rect x="430" y="168" width="14" height="12" rx="2" fill="#f3d792"/><rect x="408" y="190" width="14" height="12" rx="2" fill="#f3d792"/><rect x="430" y="190" width="14" height="12" rx="2"/><rect x="408" y="212" width="14" height="12" rx="2"/><rect x="430" y="212" width="14" height="12" rx="2"/></g></g>
+  <path d="M0 300 Q170 240 330 285 T600 270 V420 H0Z" fill="url(#h2)"/>
+  <!-- main house -->
+  <g transform="translate(120 190)">
+   <ellipse cx="90" cy="118" rx="120" ry="10" fill="#173d26" opacity=".25"/>
+   <rect x="10" y="40" width="160" height="76" fill="#fffaf0"/><rect x="10" y="40" width="34" height="76" fill="#efe6d4"/>
+   <path d="M0 46 L90 -8 L180 46Z" fill="#b8963f"/><path d="M0 46 L90 -8 L96 -4 L10 50Z" fill="#d4b26a"/>
+   <rect x="78" y="70" width="26" height="46" rx="3" fill="#2f7d4a"/><circle cx="98" cy="94" r="2" fill="#f3d792"/>
+   <rect x="28" y="60" width="34" height="26" rx="3" fill="#9cc3d5"/><rect x="118" y="60" width="38" height="26" rx="3" fill="#f3d792"/>
+   <path d="M28 73h34M45 60v26M118 73h38M137 60v26" stroke="#fffaf0" stroke-width="2"/>
+  </g>
+  <!-- small house -->
+  <g transform="translate(330 268)">
+   <rect x="0" y="22" width="90" height="48" fill="#fffaf0"/><path d="M-8 26 L45 -6 L98 26Z" fill="#2f7d4a"/>
+   <rect x="36" y="40" width="18" height="30" rx="2" fill="#b8963f"/><rect x="10" y="36" width="18" height="16" rx="2" fill="#9cc3d5"/><rect x="62" y="36" width="18" height="16" rx="2" fill="#f3d792"/>
+  </g>
+  <use href="#tree" x="80" y="282"/><use href="#tree" x="320" y="250"/><use href="#tree" x="520" y="300"/><use href="#tree" x="460" y="330"/>
+  <!-- SOLD sign -->
+  <g transform="translate(480 236)"><rect x="-2" y="0" width="4" height="40" fill="#6b4a2f"/><rect x="-30" y="-24" width="60" height="28" rx="6" fill="#fff"/><text x="0" y="-5" text-anchor="middle" font-size="13" font-weight="700" fill="#2f7d4a" font-family="DM Sans,sans-serif">FOR SALE</text></g>
+ </svg>
+</div>
+ <div class="wrap sw"><form class="search" id="search">
+  <div><label for="sLoc">Location</label><select id="sLoc"><option value="">All of Laguna</option></select></div>
+  <div><label for="sType">Property type</label><select id="sType"><option value="">Any type</option><option>House & lot</option><option>Condo</option><option>Townhouse</option><option>Lot</option></select></div>
+  <div><label for="sBud">Budget</label><select id="sBud"><option value="0-1e12">Any budget</option><option value="0-3000000">Under ₱3M</option><option value="3000000-5000000">₱3M – ₱5M</option><option value="5000000-10000000">₱5M – ₱10M</option><option value="10000000-1e12">₱10M and up</option></select></div>
+  <button class="btn" type="submit">Search homes</button>
+ </form></div>
+</header>
+
+<section id="listings"><div class="wrap">
+ <h2 class="rv">Featured properties</h2>
+ <p class="lead rv">Tap a property to see details and schedule a viewing.</p>
+ <div class="bar" role="group" aria-label="Filter by type">
+  <button type="button" class="chip" data-t="" aria-pressed="true">All</button><button type="button" class="chip" data-t="House & lot" aria-pressed="false">House & lot</button><button type="button" class="chip" data-t="Condo" aria-pressed="false">Condo</button><button type="button" class="chip" data-t="Townhouse" aria-pressed="false">Townhouse</button><button type="button" class="chip" data-t="Lot" aria-pressed="false">Lot</button>
+  <select class="sort" id="sort" aria-label="Sort"><option value="feat">Featured first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+ </div>
+ <p class="count" id="count"></p>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="alt" id="loan"><div class="wrap">
+ <h2 class="rv">What will my monthly payment be?</h2>
+ <p class="lead rv">Estimate your home loan amortization. Move the sliders to try different down payments and terms.</p>
+ <div class="calc">
+  <div class="box rv">
+   <div class="f"><label for="cP">Property price (₱)</label><input type="number" id="cP" inputmode="numeric" value="6850000" min="100000" step="50000"></div>
+   <div class="f"><label for="cD">Down payment: <b id="vD"></b></label><input type="range" id="cD" min="10" max="50" step="5" value="20"><div class="rng"><span>10%</span><span>50%</span></div></div>
+   <div class="f"><label for="cY">Loan term: <b id="vY"></b></label><input type="range" id="cY" min="5" max="30" step="5" value="15"><div class="rng"><span>5 yrs</span><span>30 yrs</span></div></div>
+   <div class="f"><label for="cR">Interest rate per year: <b id="vR"></b></label><input type="range" id="cR" min="3" max="12" step="0.25" value="6.5"><div class="rng"><span>3%</span><span>12%</span></div></div>
+  </div>
+  <div class="res rv">
+   <div>Estimated monthly payment</div>
+   <div class="big" id="mo">₱0</div>
+   <div class="rows">
+    <div><span>Down payment</span><b id="rD"></b></div>
+    <div><span>Loan amount</span><b id="rL"></b></div>
+    <div><span>Total interest</span><b id="rI"></b></div>
+   </div>
+   <p class="fine">For estimates only. Actual rates and approval depend on your bank or Pag-IBIG.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <h2 class="rv">How we help</h2>
+ <p class="lead rv">One team for the whole journey, whether you're buying your first home or selling a property.</p>
+ <div class="svc">
+  <div class="sv rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2f7d4a" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg></div><h3>Buy a home</h3><p>House and lot, townhouses and condos matched to your budget, with guided site viewings.</p></div>
+  <div class="sv rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2f7d4a" stroke-width="2" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 13h6M12 10v6"/></svg></div><h3>Sell or lease</h3><p>Fair pricing, good photos, and marketing on Facebook and property sites to reach serious buyers.</p></div>
+  <div class="sv rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2f7d4a" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>Financing help</h3><p>We prepare your loan papers and coordinate with banks and Pag-IBIG until release.</p></div>
+ </div>
+ <div class="st">
+  <div class="rv"><b data-n="200" data-s="+">0</b><span>Listings</span></div>
+  <div class="rv"><b data-n="10" data-s="">0</b><span>Licensed brokers</span></div>
+  <div class="rv"><b data-n="12" data-s="">0</b><span>Towns covered</span></div>
+  <div class="rv"><b data-n="7" data-s=" days">0</b><span>Viewings a week</span></div>
+ </div>
+</div></section>
+
+<section class="alt" id="contact"><div class="wrap ct">
+ <div class="info rv">
+  <h2>Book a viewing</h2>
+  <p class="lead">Tell us which property you like and when you're free. A broker will confirm your schedule.</p>
+  <p><b>Call or text</b>0917 123 4567</p>
+  <p><b>Email</b>homes@lagunaprime.ph</p>
+  <p><b>Office</b>Santa Rosa, Laguna</p>
+  <p><b>Hours</b>Mon–Sat, 8:00 AM – 6:00 PM</p>
+ </div>
+ <form class="box rv" id="form">
+  <div class="two"><div class="f"><label for="fN">Your name</label><input type="text" id="fN" required autocomplete="name"></div><div class="f"><label for="fM">Mobile number</label><input type="tel" id="fM" required autocomplete="tel" placeholder="09xx xxx xxxx"></div></div>
+  <div class="f"><label for="fP">Property</label><select id="fP"></select></div>
+  <div class="f"><label for="fD">Preferred date</label><input type="date" id="fD" required></div>
+  <button class="btn" type="submit" style="width:100%">Request viewing</button>
+  <div class="ok" id="ok" role="status"></div>
+ </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Laguna Prime Realty · sample demo</span><span>Built with SetupGo SiteCraft</span></div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="md" id="md"></div></div>
+
+<script>
+{
+const P=[
+ {id:1,t:'House & lot',n:'Modern two-storey home',loc:'Santa Rosa',p:6850000,bd:3,ba:2,fa:120,la:150,c:['#fffaf0','#2f7d4a'],f:true,nw:true,d:'Bright corner unit near schools and the expressway, with carport for two cars, open kitchen and a small garden.'},
+ {id:2,t:'House & lot',n:'Executive home with pool',loc:'Santa Rosa',p:14500000,bd:4,ba:4,fa:280,la:350,c:['#f4efe6','#b8963f'],f:true,d:'Spacious family home in a gated village, with pool, maid\'s room, and a home office facing the garden.'},
+ {id:3,t:'House & lot',n:'Cozy bungalow',loc:'Cabuyao',p:4200000,bd:2,ba:1,fa:70,la:120,c:['#fff6e8','#c0683f'],d:'Single-level home with room to expand, a short drive to the industrial parks.'},
+ {id:4,t:'Condo',n:'Studio near the town center',loc:'Calamba',p:2450000,bd:1,ba:1,fa:28,c:['#e9eee2','#4a7fa0'],f:true,d:'Fully finished studio with balcony, pool and gym access. Good for first-time buyers or rental income.'},
+ {id:5,t:'Condo',n:'Two-bedroom city condo',loc:'Biñan',p:4900000,bd:2,ba:2,fa:54,c:['#eef1ea','#2f7d4a'],d:'Corner unit with mountain view, one parking slot, and walking distance to malls.'},
+ {id:6,t:'Townhouse',n:'Three-bedroom townhouse',loc:'San Pedro',p:3600000,bd:3,ba:2,fa:80,la:60,c:['#fffaf0','#b8963f'],nw:true,d:'Inner unit in a quiet subdivision with clubhouse and 24-hour security.'},
+ {id:7,t:'Townhouse',n:'End-unit townhouse',loc:'Calamba',p:4050000,bd:3,ba:2,fa:88,la:72,c:['#f7f1e3','#4a7fa0'],d:'End unit with extra side yard and wider windows for more natural light.'},
+ {id:8,t:'Lot',n:'Residential lot, 200 sqm',loc:'Los Baños',p:2800000,la:200,c:['#cfe3b8','#2f7d4a'],d:'Flat, ready-to-build lot in a developed subdivision near the university town.'},
+ {id:9,t:'Lot',n:'Farm lot, 1,000 sqm',loc:'Nagcarlan',p:3500000,la:1000,c:['#d9e6c2','#b8963f'],f:true,d:'Cool-climate farm lot with fruit trees and road access. Great for a weekend house.'}
+];
+const $=s=>document.querySelector(s);
+const peso=n=>'₱'+Math.round(n).toLocaleString('en-PH');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function art(x){
+ const [w,a]=x.c,g=`<rect width="320" height="200" fill="#dcebd0"/><rect width="320" height="120" fill="#fbefd2"/><circle cx="262" cy="46" r="22" fill="#f6c25f"/><path d="M0 150 Q160 118 320 146 V200 H0Z" fill="#8fbf74"/>`;
+ const tree=(x0,y0)=>`<rect x="${x0-2}" y="${y0}" width="4" height="16" fill="#6b4a2f"/><circle cx="${x0}" cy="${y0-6}" r="12" fill="#2b6b3e"/>`;
+ let b='';
+ if(x.t==='House & lot'){b=`<ellipse cx="150" cy="172" rx="100" ry="8" fill="#173d26" opacity=".2"/><rect x="72" y="96" width="156" height="74" fill="${w}"/><rect x="72" y="96" width="30" height="74" fill="#0000000d"/><path d="M62 100 L150 52 L238 100Z" fill="${a}"/><rect x="138" y="124" width="24" height="46" rx="2" fill="${a}"/><rect x="88" y="114" width="32" height="24" rx="3" fill="#9cc3d5"/><rect x="180" y="114" width="32" height="24" rx="3" fill="#f3d792"/>${x.p>1e7?'<rect x="20" y="168" width="60" height="12" rx="6" fill="#6fb7d6"/>':''}${tree(260,150)}${tree(40,150)}`}
+ else if(x.t==='Condo'){b=`<ellipse cx="160" cy="178" rx="70" ry="7" fill="#173d26" opacity=".2"/><rect x="110" y="30" width="100" height="148" rx="6" fill="${w}"/><rect x="110" y="30" width="24" height="148" fill="#0000000f"/>${[0,1,2,3,4,5].map(r=>[0,1,2].map(c=>`<rect x="${142+c*22}" y="${42+r*22}" width="14" height="12" rx="2" fill="${(r+c)%4===0?'#f3d792':a}" opacity="${(r+c)%4===0?1:.55}"/>`).join('')).join('')}${tree(70,160)}${tree(250,160)}`}
+ else if(x.t==='Townhouse'){b=`<ellipse cx="160" cy="174" rx="120" ry="8" fill="#173d26" opacity=".2"/>${[0,1,2].map(i=>`<rect x="${58+i*70}" y="92" width="66" height="80" fill="${i===1?'#fff':w}"/><path d="M${54+i*70} 96 L${91+i*70} 66 L${128+i*70} 96Z" fill="${a}" opacity="${i===1?1:.8}"/><rect x="${82+i*70}" y="136" width="18" height="36" rx="2" fill="${a}"/><rect x="${70+i*70}" y="104" width="42" height="20" rx="3" fill="${i===1?'#f3d792':'#9cc3d5'}"/>`).join('')}`}
+ else{b=`<path d="M40 170 L120 120 L290 128 L250 180Z" fill="${w}" stroke="${a}" stroke-width="3" stroke-dasharray="6 6"/>${[60,100,140,180,220,260].map((px,i)=>`<rect x="${px}" y="${158-i*3}" width="4" height="22" fill="#6b4a2f"/>`).join('')}<rect x="168" y="94" width="4" height="40" fill="#6b4a2f"/><rect x="140" y="80" width="62" height="24" rx="5" fill="#fff"/><text x="171" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="${a}" font-family="DM Sans,sans-serif">LOT</text>${tree(60,140)}${tree(280,138)}${tree(250,140)}`}
+ return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}${b}</svg>`;
+}
+const specs=x=>[x.bd&&`${x.bd} bed`,x.ba&&`${x.ba} bath`,x.fa&&`${x.fa} sqm floor`,x.la&&`${x.la.toLocaleString()} sqm lot`].filter(Boolean);
+const S={t:'',loc:'',bud:[0,1e12],sort:'feat'};
+function render(){
+ let L=P.filter(x=>(!S.t||x.t===S.t)&&(!S.loc||x.loc===S.loc)&&x.p>=S.bud[0]&&x.p<S.bud[1]);
+ if(S.sort==='lo')L.sort((a,b)=>a.p-b.p);else if(S.sort==='hi')L.sort((a,b)=>b.p-a.p);else L.sort((a,b)=>(b.f|0)-(a.f|0));
+ $('#count').textContent=L.length+' of '+P.length+' properties';
+ $('#grid').innerHTML=L.length?L.map(x=>`<button type="button" class="card" data-id="${x.id}"><div class="ph">${art(x)}<span class="badge ${x.nw?'new':''}">${x.nw?'New listing':esc(x.t)}</span></div><div class="cb"><div class="price">${peso(x.p)}</div><h3>${esc(x.n)}</h3><div class="loc">${esc(x.loc)}, Laguna</div><div class="specs">${specs(x).map(s=>`<span>${s}</span>`).join('')}</div></div></button>`).join(''):`<div class="empty">No properties match those filters yet. Try a different budget or location, or <a href="#contact">tell us what you're looking for</a>.</div>`;
+}
+const locs=[...new Set(P.map(x=>x.loc))].sort();
+$('#sLoc').innerHTML+=locs.map(l=>`<option>${esc(l)}</option>`).join('');
+$('#fP').innerHTML='<option>Any property / not sure yet</option>'+P.map(x=>`<option value="${x.id}">${esc(x.n)} · ${esc(x.loc)}</option>`).join('');
+const setChip=t=>document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.t===t));
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{S.t=c.dataset.t;$('#sType').value=S.t;setChip(S.t);render()}));
+$('#sort').addEventListener('change',e=>{S.sort=e.target.value;render()});
+$('#search').addEventListener('submit',e=>{e.preventDefault();S.loc=$('#sLoc').value;S.t=$('#sType').value;S.bud=$('#sBud').value.split('-').map(Number);setChip(S.t);render();$('#listings').scrollIntoView({behavior:'smooth'})});
+/* modal */
+const ov=$('#ov');let lastFocus;
+function open(id){const x=P.find(p=>p.id==id);if(!x)return;lastFocus=document.activeElement;
+ $('#md').innerHTML=`<div class="ph">${art(x)}<button class="x" type="button" aria-label="Close">×</button></div><div class="cb"><div class="price">${peso(x.p)}</div><h3 id="mdT" style="font-size:26px;margin:4px 0">${esc(x.n)}</h3><div class="loc">${esc(x.loc)}, Laguna · ${esc(x.t)}</div>
+ <div class="feat">${[[x.bd,'Bedrooms'],[x.ba,'Baths'],[x.fa&&x.fa+' sqm','Floor area'],[x.la&&x.la.toLocaleString()+' sqm','Lot area']].filter(v=>v[0]).map(v=>`<div><b>${v[0]}</b><span>${v[1]}</span></div>`).join('')}</div>
+ <p>${esc(x.d)}</p><p>Estimated monthly payment from <b style="color:var(--a1)">${peso(amort(x.p,20,15,6.5).m)}</b> with 20% down over 15 years.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-view="${x.id}">Schedule a viewing</button><button class="btn gh" type="button" data-calc="${x.p}">Compute my loan</button></div></div>`;
+ ov.classList.add('on');$('#md .x').focus();}
+const close=()=>{ov.classList.remove('on');lastFocus&&lastFocus.focus()};
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.x'))return close();
+ const v=e.target.closest('[data-view]'),k=e.target.closest('[data-calc]');
+ if(v){$('#fP').value=v.dataset.view;close();$('#contact').scrollIntoView({behavior:'smooth'})}
+ if(k){$('#cP').value=k.dataset.calc;calc();close();$('#loan').scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+/* loan */
+function amort(price,dp,yrs,rate){const L=price*(1-dp/100),r=rate/1200,n=yrs*12,m=r?L*r/(1-Math.pow(1+r,-n)):L/n;return{m,L,d:price-L,i:m*n-L}}
+function calc(){const p=Math.max(0,+$('#cP').value||0),d=+$('#cD').value,y=+$('#cY').value,r=+$('#cR').value;
+ $('#vD').textContent=d+'%';$('#vY').textContent=y+' years';$('#vR').textContent=r+'%';
+ const a=amort(p,d,y,r);$('#mo').textContent=peso(a.m);$('#rD').textContent=peso(a.d);$('#rL').textContent=peso(a.L);$('#rI').textContent=peso(a.i)}
+['#cP','#cD','#cY','#cR'].forEach(s=>$(s).addEventListener('input',calc));
+/* form */
+const dt=new Date();dt.setDate(dt.getDate()+1);$('#fD').min=dt.toISOString().slice(0,10);
+$('#form').addEventListener('submit',e=>{e.preventDefault();const o=$('#ok');const sel=$('#fP');
+ o.textContent=`Thanks, ${$('#fN').value.trim()}! In the live website, your request for "${sel.options[sel.selectedIndex].text}" on ${$('#fD').value} would go to the broker's email or Messenger. This demo doesn't send anything.`;o.classList.add('on')});
+/* hero text */
+const hl=$('.hl'),t=hl.textContent;hl.textContent='';let ci=0;t.split(' ').forEach((wd,j)=>{if(j)hl.append(' ');const g=document.createElement('span');g.style.whiteSpace='nowrap';[...wd].forEach(c=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',ci++);s.textContent=c;g.appendChild(s)});hl.appendChild(g)});
+const W=['dream home','first condo','next investment','perfect lot'],w=$('.dw');let k=0;
+const dly=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{await dly(500);for(;;){const s=W[k++%W.length];for(let i=1;i<=s.length;i++){w.textContent=s.slice(0,i);await dly(75)}await dly(1800);for(let i=s.length;i>=0;i--){w.textContent=s.slice(0,i);await dly(35)}await dly(300)}})();
+/* reveal + counters */
+const count=b=>{const n=+b.dataset.n,sf=b.dataset.s,t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+sf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('b[data-n]').forEach(count);io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+render();calc();
+}
+</script>
+</body>
+</html>
