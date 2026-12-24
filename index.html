@@ -84,6 +84,7 @@ h2{font-size:clamp(32px,4.6vw,56px);font-weight:800;letter-spacing:-.02em;margin
 .dp{position:relative;aspect-ratio:16/10;overflow:hidden}.dp svg{position:absolute;inset:0;width:100%;height:100%}
 .dc .b{padding:16px 18px 18px}.dc h3{font-size:19px;margin-bottom:4px}.dc p{margin:0;color:var(--mu);font-size:14px}
 .dc .go{display:inline-block;margin-top:10px;color:var(--a);font-weight:600;font-size:14px}
+.dc.ft{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;align-items:center}.dc.ft .dp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .8s}.dc.ft:hover .dp img{transform:scale(1.04)}.dc.ft .b{padding:26px 30px}.dc.ft h3{font-size:clamp(22px,2.4vw,30px)}.dc.ft p{font-size:15px}@media(max-width:760px){.dc.ft{grid-template-columns:1fr}.dc.ft .b{padding:16px 18px 18px}}
 .typ{animation:typ 3s steps(14) infinite}
 /* services */
 .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
@@ -153,7 +154,7 @@ textarea{min-height:110px;resize:vertical}.f{margin-bottom:14px}
    <h1><span class="hl">Digital solutions that</span><span class="dw gt" id="dw" aria-live="polite"></span></h1>
    <p class="lead rv" style="margin-top:20px">We design websites, apps and dashboards that make everyday work easier, from the factory floor to the storefront. Built step by step with you, supported after launch.</p>
    <div class="row rv"><a class="btn" href="#products">Explore our products</a><a class="btn gh" href="#connect">Talk to us</a></div>
-   <div class="trust rv"><div><b>9</b>ready-made apps</div><div><b>4</b>website styles</div><div><b>100%</b>mobile-ready</div></div>
+   <div class="trust rv"><div><b>9</b>ready-made apps</div><div><b>5</b>website styles</div><div><b>100%</b>mobile-ready</div></div>
   </div>
   <div>
    <div class="stage" id="cubeStage" aria-label="3D cube of our services. Drag to spin."><div class="cube" id="cube"></div></div>
@@ -336,18 +337,19 @@ function loop(){
 
 /* ---------- website demos ---------- */
 const D=[
+ {h:'demos/solar-contractor/',n:'Solar contractor',d:'Realistic video for every service, a 7-step process, savings estimator, specialist team and site-survey form.',img:'demos/solar-contractor/preview.jpg',tag:'New demo'},
  {h:'demos/sitecraft.html',n:'SiteCraft website builder',d:'Pick a business, theme and text animation, then copy your finished site.',c:['#0f1630','#ff5e8a','#ffb347'],tag:'App'},
  {h:'demos/real-estate.html',n:'Real estate',d:'Listings with filters, property details, loan calculator and viewing form.',c:['#f6f7f1','#2f7d4a','#b8963f'],tag:'Demo'},
  {h:'demos/food.html',n:'Restaurant & food',d:'Menu with photos, order cart, delivery fees and order form.',c:['#fffaf3','#d6452f','#f6b33d'],tag:'Demo'},
  {h:'demos/personal-brand.html',n:'Personal brand',d:'Animated showreel, video gallery, rates estimator and booking.',c:['#161616','#ffd27f','#ffffff'],tag:'Demo'}
 ];
 const mini=c=>`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${c[0]}"/><rect x="0" y="0" width="320" height="22" fill="${c[1]}" opacity=".15"/><circle cx="16" cy="11" r="5" fill="${c[1]}"/><rect x="250" y="6" width="56" height="10" rx="5" fill="${c[1]}"/>
- <rect x="20" y="46" width="130" height="14" rx="4" fill="${c[0]==='#161616'||c[0]==='#0f1630'?'#fff':'#222'}" opacity=".85"/>
+ <rect x="20" y="46" width="130" height="14" rx="4" fill="${['#161616','#0f1630','#101c25'].includes(c[0])?'#fff':'#222'}" opacity=".85"/>
  <g><clipPath id="cl${c[1].slice(1)}"><rect x="20" y="68" width="0" height="16" class="typ"/></clipPath><rect x="20" y="68" width="120" height="16" rx="4" fill="${c[1]}" clip-path="url(#cl${c[1].slice(1)})"/></g>
  <rect x="20" y="96" width="110" height="7" rx="3.5" fill="#888" opacity=".6"/><rect x="20" y="110" width="90" height="7" rx="3.5" fill="#888" opacity=".6"/><rect x="20" y="130" width="54" height="18" rx="9" fill="${c[1]}"/>
  <circle cx="235" cy="100" r="52" fill="${c[1]}" opacity=".9"><animate attributeName="r" values="48;54;48" dur="4s" repeatCount="indefinite"/></circle><circle cx="270" cy="70" r="14" fill="${c[2]}"><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="3s" repeatCount="indefinite"/></circle>
  <rect x="20" y="168" width="84" height="22" rx="6" fill="${c[1]}" opacity=".15"/><rect x="118" y="168" width="84" height="22" rx="6" fill="${c[1]}" opacity=".15"/><rect x="216" y="168" width="84" height="22" rx="6" fill="${c[1]}" opacity=".15"/></svg>`;
-$('#demos').innerHTML=D.map(d=>`<a class="dc" href="${d.h}" target="_blank" rel="noopener"><div class="dp">${mini(d.c)}</div><div class="b"><small style="color:var(--a);font-weight:600;font-size:12px">${d.tag}</small><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><span class="go">Open live ${d.tag==='App'?'app':'demo'} →</span></div></a>`).join('');
+$('#demos').innerHTML=D.map(d=>`<a class="dc${d.img?' ft':''}" href="${d.h}" target="_blank" rel="noopener"><div class="dp">${d.img?`<img src="${d.img}" alt="Solar contractor demo website preview" loading="lazy">`:mini(d.c)}</div><div class="b"><small style="color:var(--a);font-weight:600;font-size:12px">${d.tag}</small><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><span class="go">Open live ${d.tag==='App'?'app':'demo'} →</span></div></a>`).join('');
 
 /* ---------- services ---------- */
 const S=[['web','Business websites','Fast, animated websites with your brand, Facebook and Google links.'],['app','Custom apps','Tools for your team that work on phone and PC, even offline.'],['dash','Dashboards & reports','Turn daily Excel sheets into clear charts and alerts.'],['wrench','Maintenance & monitoring','Downtime, calibration and equipment condition tracking.'],['bot','Automation','Messenger auto-replies, reminders and simple workflows.'],['help','Training & support','Step-by-step setup, guides and videos for your team.']];

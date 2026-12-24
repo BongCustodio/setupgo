@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinag Solar Builders — Demo solar contractor website</title>
+<meta name="description" content="Demo website for a Philippine solar contractor: design, permits and net-metering, installation, testing and maintenance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#101c25;--night2:#16262f;--ink:#14212b;--sun:#ffb52b;--sun2:#ff8a2b;--sky:#e8f1f4;--paper:#f7f4ee;--line:#e3ddd2;--muted:#5d6a72;--ok:#1f8a5b;--r:18px;
+--h:'Archivo',system-ui,sans-serif;--b:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--h);line-height:1.08;letter-spacing:-.02em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{font-family:var(--h);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sun2)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--h);font-weight:700;font-size:1rem;padding:.95em 1.45em;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn-sun{background:var(--sun);color:var(--night);box-shadow:0 8px 30px -8px rgba(255,181,43,.7)}
+.btn-sun:hover{transform:translateY(-2px);background:#ffc34f}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-dark{background:var(--night);color:#fff}
+.btn-dark:hover{background:#1d3240}
+
+/* demo ribbon + header */
+.demo{background:var(--sun);color:var(--night);font-size:.85rem;text-align:center;padding:.45em 1em;font-weight:600}
+header.top{position:sticky;top:0;z-index:50;background:rgba(16,28,37,.86);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--h);font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font-family:var(--b);font-weight:500;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.links{display:flex;gap:1.6rem;align-items:center}
+.links a{text-decoration:none;font-weight:600;font-size:.95rem;opacity:.85}
+.links a:hover{opacity:1;color:var(--sun)}
+.links .btn{padding:.6em 1.1em;font-size:.9rem;opacity:1}
+.menu{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:.4rem}
+@media(max-width:900px){
+ .menu{display:block}
+ .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--night);padding:.5rem 4vw 1.2rem;display:none;border-bottom:1px solid rgba(255,255,255,.1)}
+ .links.open{display:flex}
+ .links a{padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+ .links .btn{margin-top:.8rem;justify-content:center;padding:.9em}
+}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--night)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,28,37,.35) 0%,rgba(16,28,37,.15) 35%,rgba(16,28,37,.88) 100%),linear-gradient(90deg,rgba(16,28,37,.6),transparent 60%)}
+.hero .wrap{position:relative;z-index:2;padding:7rem 0 4.5rem}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:900;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p.lead{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:40ch;margin:1.2rem 0 2rem;opacity:.92}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero .badges{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:2.4rem;font-size:.92rem;opacity:.9}
+.hero .badges span{display:flex;align-items:center;gap:.45rem}
+.hero .badges svg{width:18px;height:18px;color:var(--sun)}
+.vbtn{position:absolute;z-index:3;right:4vw;bottom:1.6rem;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(16,28,37,.5);color:#fff;cursor:pointer;display:grid;place-items:center}
+.vbtn svg{width:18px;height:18px}
+
+/* stats */
+.stats{background:var(--night);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08)}
+.stat{background:var(--night);padding:2rem 1.4rem}
+.stat b{display:block;font-family:var(--h);font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;color:var(--sun)}
+.stat span{font-size:.92rem;opacity:.8}
+@media(max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr}}
+
+section{scroll-margin-top:68px}
+section.block{padding:clamp(4rem,9vw,7rem) 0}
+.head{max-width:720px;margin-bottom:2.8rem}
+.head h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;margin:.5rem 0 1rem}
+.head p{color:var(--muted);font-size:1.08rem}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media(max-width:980px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.svc{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(16,28,37,.45)}
+.media{position:relative;aspect-ratio:16/10;background:var(--night) center/cover no-repeat;overflow:hidden}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.media video.on{opacity:1}
+.media .tag{position:absolute;left:.8rem;top:.8rem;z-index:2;background:rgba(16,28,37,.78);color:#fff;font-size:.75rem;font-weight:700;padding:.3em .7em;border-radius:999px;letter-spacing:.03em}
+.card .body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.card h3{font-size:1.3rem;font-weight:800}
+.card p{color:var(--muted);font-size:.98rem}
+.card ul{list-style:none;display:grid;gap:.35rem;font-size:.93rem;margin-top:.2rem}
+.card li{display:flex;gap:.5rem}
+.card li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--sun2);margin-top:.6em}
+.card .who{margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.85rem;color:var(--muted)}
+.card .who b{color:var(--ink)}
+
+/* process */
+.process{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.process .head p{color:rgba(255,255,255,.72)}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:.8rem;counter-reset:s}
+@media(max-width:1080px){.steps{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:620px){.steps{grid-template-columns:1fr}}
+.step{background:var(--night2);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.3rem 1.1rem;position:relative}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--h);font-weight:900;font-size:2rem;color:var(--sun);display:block;margin-bottom:.4rem}
+.step h3{font-size:1.05rem;font-weight:700;margin-bottom:.4rem}
+.step p{font-size:.88rem;opacity:.75}
+.step small{display:block;margin-top:.7rem;font-size:.75rem;color:var(--sun);font-weight:600}
+
+/* feature split */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.frame{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/11;background:var(--night) center/cover;box-shadow:0 40px 80px -40px rgba(16,28,37,.6)}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.checks{list-style:none;display:grid;gap:1rem;margin-top:1.6rem}
+.checks li{display:flex;gap:.9rem;align-items:flex-start}
+.checks i{flex:none;width:34px;height:34px;border-radius:10px;background:#fff3d9;color:#b86a00;display:grid;place-items:center}
+.checks i svg{width:18px;height:18px}
+.checks b{display:block;font-family:var(--h)}
+.checks span{color:var(--muted);font-size:.95rem}
+
+/* calculator */
+.calc{background:linear-gradient(180deg,#fff,var(--paper));}
+.calcbox{display:grid;grid-template-columns:1fr 1.1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 30px 70px -45px rgba(16,28,37,.5)}
+@media(max-width:900px){.calcbox{grid-template-columns:1fr}}
+.inputs{padding:clamp(1.5rem,4vw,2.6rem);display:grid;gap:1.3rem;align-content:start}
+label.f{display:grid;gap:.45rem;font-weight:600;font-size:.95rem}
+label.f small{font-weight:400;color:var(--muted)}
+.f input[type=number],.f select,.form input,.form select,.form textarea{font:inherit;font-size:1.05rem;padding:.8em 1em;border:1.5px solid var(--line);border-radius:12px;background:#fbfaf7;width:100%}
+.f input:focus,.f select:focus,.form :is(input,select,textarea):focus{outline:none;border-color:var(--sun2);background:#fff}
+.f input[type=range]{accent-color:var(--sun2);width:100%}
+.rangeval{font-family:var(--h);font-weight:800;font-size:1.4rem}
+.out{background:var(--night);color:#fff;padding:clamp(1.5rem,4vw,2.6rem);display:grid;gap:1.2rem;align-content:start}
+.out .big{font-family:var(--h);font-weight:900;font-size:clamp(2.4rem,5vw,3.6rem);color:var(--sun);line-height:1}
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.o{background:var(--night2);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1rem}
+.o b{display:block;font-family:var(--h);font-size:1.35rem;font-weight:800}
+.o span{font-size:.82rem;opacity:.7}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--sun2));border-radius:99px;transition:width .4s}
+.note{font-size:.8rem;opacity:.65}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:980px){.team{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.team{grid-template-columns:1fr 1fr}}
+.member{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.member .ph{aspect-ratio:4/3;background:var(--night) center/cover}
+.member .tx{padding:.9rem 1rem 1.1rem}
+.member b{display:block;font-family:var(--h);font-size:1rem;line-height:1.2}
+.member span{font-size:.85rem;color:var(--muted)}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media(max-width:900px){.proj{grid-template-columns:1fr}}
+.pj{border-radius:20px;overflow:hidden;position:relative;min-height:340px;color:#fff;display:flex;align-items:flex-end;background:var(--night) center/cover}
+.pj::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(16,28,37,.92))}
+.pj .in{position:relative;z-index:2;padding:1.4rem}
+.pj .sample{position:absolute;top:1rem;right:1rem;z-index:2;background:var(--sun);color:var(--night);font-weight:800;font-size:.72rem;padding:.3em .7em;border-radius:99px;letter-spacing:.06em;text-transform:uppercase}
+.pj h3{font-size:1.35rem;margin:.2rem 0 .6rem}
+.pj .meta{display:flex;flex-wrap:wrap;gap:.4rem}
+.pj .meta span{font-size:.8rem;background:rgba(255,255,255,.14);padding:.25em .7em;border-radius:99px}
+
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:860px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 1.3rem}
+summary{cursor:pointer;list-style:none;font-family:var(--h);font-weight:700;font-size:1.08rem;padding:1.15rem 0;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--sun2);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 1.2rem;color:var(--muted)}
+
+/* contact */
+.contact{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.contact .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.contact .wrap{position:relative}
+.cgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem)}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+.contact .head p{color:rgba(255,255,255,.75)}
+.cinfo{display:grid;gap:1rem;margin-top:1.5rem}
+.cinfo div{display:flex;gap:.8rem;align-items:center}
+.cinfo i{width:40px;height:40px;border-radius:12px;background:rgba(255,181,43,.15);color:var(--sun);display:grid;place-items:center;flex:none}
+.cinfo i svg{width:18px;height:18px}
+.form{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(1.4rem,4vw,2.4rem);display:grid;gap:1rem}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){.form .row{grid-template-columns:1fr}}
+.form label{display:grid;gap:.35rem;font-weight:600;font-size:.9rem}
+.form textarea{min-height:110px;resize:vertical}
+.form .btn{justify-content:center}
+.done{display:none;background:#e9f7ef;border:1px solid #bfe6cf;color:#145c3c;padding:1rem;border-radius:12px;font-size:.95rem}
+
+footer{background:#0b141a;color:rgba(255,255,255,.7);padding:3rem 0 2rem;font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+footer h4{font-family:var(--h);color:#fff;margin-bottom:.8rem}
+footer ul{list-style:none;display:grid;gap:.4rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--sun)}
+.fine{border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.82rem}
+.fine a{color:var(--sun)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.card:hover{transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<div class="demo">Demo website — sample company, figures and contact details. Made by SetupGo Digital Design Services.</div>
+
+<header class="top">
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Sinag Solar Builders home">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#ffb52b"/><circle cx="20" cy="17" r="6" fill="#101c25"/><g stroke="#101c25" stroke-width="2.4" stroke-linecap="round"><path d="M20 5v3M8.5 17h3M28.5 17h3M11.5 8.5l2.1 2.1M28.5 8.5l-2.1 2.1"/></g><path d="M8 30l4-6h16l4 6z" fill="#101c25"/><path d="M14.7 24l-1.3 6M20 24v6M25.3 24l1.3 6M10 27h20" stroke="#ffb52b" stroke-width="1"/></svg>
+   <span>Sinag Solar<small>Builders · Demo</small></span>
+  </a>
+  <button class="menu" aria-label="Open menu" aria-expanded="false" id="menuBtn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="links" id="links">
+   <a href="#services">Services</a>
+   <a href="#process">How it works</a>
+   <a href="#savings">Savings</a>
+   <a href="#team">Our team</a>
+   <a href="#faq">FAQ</a>
+   <a class="btn btn-sun" href="#contact">Free site survey</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+ <img class="poster" src="media/hub.jpg" alt="">
+ <video id="heroV" muted loop playsinline preload="auto" poster="media/hub.jpg" aria-hidden="true"><source src="media/hub.mp4" type="video/mp4"></video>
+ <div class="wrap">
+  <div class="eyebrow">Solar contractor · Luzon &amp; Visayas</div>
+  <h1>Solar done right, from <em>permit</em> to <em>power-on</em>.</h1>
+  <p class="lead">Engineered design, signed and sealed plans, net-metering paperwork, safe installation and long-term care — by one accountable team.</p>
+  <div class="cta">
+   <a class="btn btn-sun" href="#contact">Book a free site survey</a>
+   <a class="btn btn-ghost" href="#savings">Estimate my savings</a>
+  </div>
+  <div class="badges">
+   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>PEC-based electrical design</span>
+   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>Plans signed by a licensed PEE</span>
+   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>Net-metering handled for you</span>
+  </div>
+ </div>
+ <button class="vbtn" id="heroBtn" aria-label="Pause background video"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+</section>
+
+<section class="stats" aria-label="Sample figures">
+ <div class="wrap">
+  <div class="stat"><b data-n="11">0</b><span>Specialist roles on every project</span></div>
+  <div class="stat"><b data-n="7">0</b><span>Steps from survey to monitoring</span></div>
+  <div class="stat"><b data-n="100" data-s="%">0</b><span>Systems tested before turnover</span></div>
+  <div class="stat"><b data-n="24" data-s="/7">0</b><span>Remote system monitoring</span></div>
+ </div>
+</section>
+
+<section class="block" id="services">
+ <div class="wrap">
+  <div class="head reveal">
+   <div class="eyebrow">What we do</div>
+   <h2>Every part of your solar project, handled by a specialist.</h2>
+   <p>Homes, shops, farms and factories. Grid-tied, hybrid with battery, or off-grid — designed for Philippine sun, roofs and typhoon season.</p>
+  </div>
+  <div class="svc" id="svc"></div>
+ </div>
+</section>
+
+<section class="block process" id="process">
+ <div class="wrap">
+  <div class="head reveal">
+   <div class="eyebrow">How it works</div>
+   <h2>Seven clear steps. One project manager the whole way.</h2>
+   <p>You always know what happens next, who is doing it, and when your system will start saving.</p>
+  </div>
+  <div class="steps">
+   <div class="step reveal"><h3>Free consultation</h3><p>We review your electric bills, daytime use and goals.</p><small>Technical Sales Engineer</small></div>
+   <div class="step reveal"><h3>Site survey</h3><p>Roof, shading, main panel and meter checked on site.</p><small>Structural Engineer · Design Engineer</small></div>
+   <div class="step reveal"><h3>Design &amp; quote</h3><p>Panel layout, single-line diagram, yield and fixed price.</p><small>Design Engineer · PEE</small></div>
+   <div class="step reveal"><h3>Permits</h3><p>Electrical permit and net-metering application filed.</p><small>Permits &amp; Net-Metering</small></div>
+   <div class="step reveal"><h3>Installation</h3><p>Mounting, wiring and inverter set up by a safe crew.</p><small>Installers · Site Supervisor · Safety</small></div>
+   <div class="step reveal"><h3>Test &amp; commission</h3><p>Insulation, polarity and output tests before turn-on.</p><small>QA/QC &amp; Commissioning</small></div>
+   <div class="step reveal"><h3>Monitor &amp; maintain</h3><p>App monitoring, cleaning and yearly checks.</p><small>O&amp;M Technician</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="block">
+ <div class="wrap split">
+  <div class="frame reveal" style="background-image:url(media/safety.jpg)">
+   <video data-src="media/safety.mp4" muted loop playsinline preload="none" poster="media/safety.jpg" aria-hidden="true"></video>
+  </div>
+  <div class="reveal">
+   <div class="eyebrow">Safety &amp; quality first</div>
+   <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;margin:.5rem 0 1rem">Built to last 25 years — and to pass inspection the first time.</h2>
+   <p style="color:var(--muted)">Our site and quality teams follow written checklists on every job, so nothing depends on memory.</p>
+   <ul class="checks">
+    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></i><div><b>Work-at-height controls</b><span>Harness, anchor points, toolbox talk and a permit-to-work before anyone climbs.</span></div></li>
+    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><div><b>Proper protection</b><span>Breakers, surge protection and grounding sized to the design and the Philippine Electrical Code.</span></div></li>
+    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></i><div><b>Tested and documented</b><span>Commissioning report, as-built drawings and warranty papers handed over at turnover.</span></div></li>
+    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></i><div><b>Typhoon-ready mounting</b><span>Roof attachment checked by a structural engineer for wind load and leaks.</span></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="block calc" id="savings">
+ <div class="wrap">
+  <div class="head reveal">
+   <div class="eyebrow">Savings estimator</div>
+   <h2>How much could solar save you?</h2>
+   <p>Move the slider to your average monthly bill. This is a quick estimate only — your free site survey gives exact numbers.</p>
+  </div>
+  <div class="calcbox reveal">
+   <div class="inputs">
+    <label class="f">Average monthly electric bill
+     <span class="rangeval" id="billOut">₱8,000</span>
+     <input type="range" id="bill" min="2000" max="150000" step="500" value="8000" aria-label="Average monthly electric bill in pesos">
+    </label>
+    <label class="f">Electricity rate (₱ per kWh) <small>Check your latest bill. Default is an estimate.</small>
+     <input type="number" id="rate" min="5" max="30" step="0.1" value="12">
+    </label>
+    <label class="f">Who is using the power?
+     <select id="use">
+      <option value="0.55">Home — most use at night</option>
+      <option value="0.7" selected>Home — someone home in daytime</option>
+      <option value="0.85">Shop, office or farm — daytime use</option>
+      <option value="0.9">Factory — runs all day</option>
+     </select>
+    </label>
+    <label class="f">System type
+     <select id="type">
+      <option value="0">Grid-tied (lowest cost)</option>
+      <option value="1">Hybrid with battery backup</option>
+     </select>
+    </label>
+   </div>
+   <div class="out" aria-live="polite">
+    <div><div class="note" style="opacity:.8">Estimated savings per month</div><div class="big" id="save">₱0</div></div>
+    <div><div class="bar"><i id="barI" style="width:0"></i></div><div class="note" style="margin-top:.4rem" id="barTx">of your bill</div></div>
+    <div class="ogrid">
+     <div class="o"><b id="kwp">0 kWp</b><span>Recommended system size</span></div>
+     <div class="o"><b id="pan">0</b><span>Solar panels (≈580 W each)</span></div>
+     <div class="o"><b id="cost">₱0</b><span>Estimated project cost</span></div>
+     <div class="o"><b id="pay">0 yrs</b><span>Estimated payback</span></div>
+     <div class="o"><b id="roof">0 m²</b><span>Roof space needed</span></div>
+     <div class="o"><b id="co2">0 t</b><span>CO₂ avoided per year</span></div>
+    </div>
+    <p class="note">Assumes about 4 kWh per kWp per day of sun, savings at about 85% of your rate, and typical installed prices. Demo estimate only — not a quotation.</p>
+    <a class="btn btn-sun" href="#contact" id="calcCta" style="justify-content:center">Get my exact quote</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="block" id="team">
+ <div class="wrap">
+  <div class="head reveal">
+   <div class="eyebrow">Our team</div>
+   <h2>Eleven specialists. One accountable contractor.</h2>
+   <p>Most installers send a crew. We send engineers, inspectors and a project manager who signs off at every stage.</p>
+  </div>
+  <div class="team" id="teamGrid"></div>
+ </div>
+</section>
+
+<section class="block" style="padding-top:0">
+ <div class="wrap">
+  <div class="head reveal">
+   <div class="eyebrow">Project types</div>
+   <h2>Sample projects</h2>
+   <p>Examples of the kinds of systems a contractor like this builds. These are samples for the demo, not real customer projects.</p>
+  </div>
+  <div class="proj">
+   <div class="pj reveal" style="background-image:url(media/install.jpg)"><span class="sample">Sample</span><div class="in"><div class="eyebrow" style="color:var(--sun)">Residential</div><h3>Family home, Laguna</h3><div class="meta"><span>6 kWp grid-tied</span><span>10 panels</span><span>Net-metering</span></div></div></div>
+   <div class="pj reveal" style="background-image:url(media/qaqc.jpg)"><span class="sample">Sample</span><div class="in"><div class="eyebrow" style="color:var(--sun)">Commercial</div><h3>Rooftop for a small business</h3><div class="meta"><span>30 kWp</span><span>3-phase</span><span>Daytime load</span></div></div></div>
+   <div class="pj reveal" style="background-image:url(media/om.jpg)"><span class="sample">Sample</span><div class="in"><div class="eyebrow" style="color:var(--sun)">Agri &amp; industrial</div><h3>Farm with battery backup</h3><div class="meta"><span>15 kWp hybrid</span><span>Battery storage</span><span>Pumps &amp; fans</span></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="block" id="faq" style="background:#fff">
+ <div class="wrap">
+  <div class="head reveal">
+   <div class="eyebrow">Questions</div>
+   <h2>Frequently asked questions</h2>
+  </div>
+  <div class="faq">
+   <details><summary>What is net-metering, and do you apply for it?</summary><p>Net-metering lets you send extra solar power to the grid and get credit on your bill. It is available through your distribution utility (for example Meralco or your electric cooperative) for systems up to 100 kW. Our Permits &amp; Net-Metering team prepares the documents, coordinates the inspection and follows up until the bi-directional meter is installed.</p></details>
+   <details><summary>Grid-tied or hybrid — which do I need?</summary><p>Grid-tied is the lowest cost and pays back fastest, but it switches off during a brownout for safety. Hybrid adds a battery so key loads keep running during outages. We recommend based on your outage history, budget and night-time use.</p></details>
+   <details><summary>Can my roof handle the panels during a typhoon?</summary><p>Before we design, a structural engineer checks your roof framing, purlins and roof sheets, and we choose mounting and attachment spacing for high wind. If the roof needs repair first, we tell you before you sign.</p></details>
+   <details><summary>How long does installation take?</summary><p>A typical home system is installed in 1–3 days. Permits and net-metering approval usually take longer than the installation itself, so we start the paperwork early and keep you updated.</p></details>
+   <details><summary>What maintenance does a solar system need?</summary><p>Panels need cleaning a few times a year, plus a yearly check of connections, breakers and the inverter. Our O&amp;M team offers monitoring and maintenance plans so drops in output are caught early.</p></details>
+   <details><summary>What warranties come with the system?</summary><p>Panels and inverters carry manufacturer warranties, and the installation has a workmanship warranty from the contractor. All warranty papers are included in your turnover file. (Terms vary by brand and contract.)</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="block contact" id="contact">
+ <video class="bgv" data-src="media/sales.mp4" muted loop playsinline preload="none" poster="media/sales.jpg" aria-hidden="true"></video>
+ <div class="wrap cgrid">
+  <div class="reveal">
+   <div class="head" style="margin-bottom:1rem">
+    <div class="eyebrow">Free site survey</div>
+    <h2 style="color:#fff">Let's look at your roof and your bill.</h2>
+    <p>Tell us a little about your property. A Technical Sales Engineer will contact you to set the survey date.</p>
+   </div>
+   <div class="cinfo">
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><span>+63 900 000 0000 <small style="opacity:.6">(sample)</small></span></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><span>hello@example.com <small style="opacity:.6">(sample)</small></span></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span>Serving Luzon &amp; Visayas</span></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span>Mon–Sat, 8:00 AM – 5:00 PM</span></div>
+   </div>
+  </div>
+  <form class="form reveal" id="form" novalidate>
+   <div class="row">
+    <label>Full name<input name="name" required autocomplete="name"></label>
+    <label>Mobile number<input name="phone" required inputmode="tel" autocomplete="tel"></label>
+   </div>
+   <div class="row">
+    <label>City / Municipality<input name="city" required></label>
+    <label>Property type<select name="ptype"><option>Home</option><option>Shop / Office</option><option>Farm</option><option>Factory / Warehouse</option></select></label>
+   </div>
+   <div class="row">
+    <label>Monthly bill (₱)<input name="bill" id="formBill" inputmode="numeric"></label>
+    <label>Interested in<select name="sys"><option>Grid-tied</option><option>Hybrid with battery</option><option>Off-grid</option><option>Not sure yet</option></select></label>
+   </div>
+   <label>Message (optional)<textarea name="msg" placeholder="Roof type, brownout problems, best time to call…"></textarea></label>
+   <button class="btn btn-dark" type="submit">Request my free survey</button>
+   <div class="done" id="done" role="status">Thank you! This is a demo website, so your request was not sent anywhere. On the live site, this form will go to the company's email or Messenger.</div>
+  </form>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div>
+    <a class="logo" href="#top" style="color:#fff"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:32px;height:32px"><rect width="40" height="40" rx="10" fill="#ffb52b"/><circle cx="20" cy="17" r="6" fill="#101c25"/><path d="M8 30l4-6h16l4 6z" fill="#101c25"/></svg><span>Sinag Solar Builders</span></a>
+    <p style="margin-top:.8rem;max-width:36ch">Demo solar contractor website: engineered solar for homes, businesses and farms in the Philippines.</p>
+   </div>
+   <div><h4>Services</h4><ul><li><a href="#services">Design &amp; engineering</a></li><li><a href="#services">Permits &amp; net-metering</a></li><li><a href="#services">Installation</a></li><li><a href="#services">Maintenance</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="#process">How it works</a></li><li><a href="#team">Our team</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="fine">
+   <span>© 2026 Sinag Solar Builders (sample company). Figures, projects and contact details are examples.</span>
+   <span>Website by <a href="https://setupgo.net" target="_blank" rel="noopener">SetupGo Digital Design Services</a></span>
+  </div>
+ </div>
+</footer>
+
+<script>
+const SVC=[
+ {k:'design',t:'Design & Engineering',tag:'Design',p:'A system sized to your real usage, with a clear layout and yield forecast.',l:['Load study and system sizing','Panel layout and shading check','Single-line diagram and bill of materials'],w:'Solar System Design Engineer · PEE'},
+ {k:'structural',t:'Roof & Structural Check',tag:'Structural',p:'We make sure your roof is strong enough before a single panel goes up.',l:['Truss, purlin and roof sheet inspection','Wind-load and attachment spacing','Repair advice before installation'],w:'Structural Engineer'},
+ {k:'permits',t:'Permits & Net-Metering',tag:'Permits',p:'We file the paperwork and follow up with the LGU and your utility.',l:['Electrical permit from the LGU','Net-metering application to your utility','Inspection and meter installation follow-up'],w:'Permits & Net-Metering Specialist'},
+ {k:'install',t:'Professional Installation',tag:'Install',p:'Neat, secure mounting and wiring by trained PV installers.',l:['Rails, clamps and panels torqued to spec','Cable management and labelled wiring','Inverter, breakers and surge protection'],w:'Master Electrician / PV Installers · Site Supervisor'},
+ {k:'qaqc',t:'Testing & Commissioning',tag:'QA/QC',p:'Every system is tested and documented before we switch it on.',l:['Insulation, polarity and string tests','Inverter and monitoring set-up','Commissioning report and as-builts'],w:'QA/QC & Commissioning'},
+ {k:'om',t:'Monitoring & Maintenance',tag:'O&M',p:'Keep your system producing at its best for decades.',l:['Remote output monitoring','Panel cleaning and yearly inspection','Fast troubleshooting and repairs'],w:'O&M Technician'}
+];
+const TEAM=[
+ ['pm','Project Manager','Plans the schedule, budget and handovers'],
+ ['sales','Technical Sales Engineer','Reviews your bills and designs the offer'],
+ ['design','Solar System Design Engineer','Sizes the system and draws the layout'],
+ ['pee','Professional Electrical Engineer','Checks protection and signs the plans'],
+ ['structural','Structural Engineer','Confirms the roof can carry the load'],
+ ['permits','Permits & Net-Metering','Files permits and the utility application'],
+ ['site','REE / Site Supervisor','Runs the site and the daily work plan'],
+ ['install','Master Electrician / PV Installers','Mounts the panels and does the wiring'],
+ ['safety','Safety Officer','Enforces work-at-height and electrical safety'],
+ ['qaqc','QA/QC & Commissioning','Tests the system before turn-on'],
+ ['om','O&M Technician','Monitors and maintains after turnover']
+];
+const $=s=>document.querySelector(s);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('#svc').innerHTML=SVC.map(s=>`<article class="card reveal"><div class="media" style="background-image:url(media/${s.k}.jpg)"><span class="tag">${s.tag}</span><video data-src="media/${s.k}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="body"><h3>${s.t}</h3><p>${s.p}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="who">Led by <b>${s.w}</b></div></div></article>`).join('');
+$('#teamGrid').innerHTML=TEAM.map(([k,n,d])=>`<div class="member reveal"><div class="ph" style="background-image:url(media/${k}.jpg)" role="img" aria-label="${n} at work"></div><div class="tx"><b>${n}</b><span>${d}</span></div></div>`).join('')+`<div class="member reveal" style="background:var(--night);color:#fff;display:flex;align-items:center;padding:1.2rem"><div><b style="color:var(--sun)">One contractor</b><span style="color:rgba(255,255,255,.75)">One contract, one point of contact, one warranty file.</span><br><a class="btn btn-sun" href="#contact" style="margin-top:.9rem;padding:.6em 1em;font-size:.88rem">Talk to us</a></div></div>`;
+
+/* menu */
+const mb=$('#menuBtn'),ln=$('#links');
+mb.onclick=()=>{const o=ln.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+ln.querySelectorAll('a').forEach(a=>a.onclick=()=>{ln.classList.remove('open');mb.setAttribute('aria-expanded',false)});
+
+/* hero video */
+const hv=$('#heroV'),hb=$('#heroBtn');
+const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+let userPaused=still;
+function setBtn(){const p=hv.paused;hb.innerHTML=p?PLAY:PAUSE;hb.setAttribute('aria-label',p?'Play background video':'Pause background video')}
+function tryPlay(v){const r=v.play();if(r&&r.catch)r.catch(()=>{document.addEventListener('pointerdown',()=>v.play().catch(()=>{}),{once:true})})}
+if(!still)tryPlay(hv);
+hv.addEventListener('play',setBtn);hv.addEventListener('pause',setBtn);setBtn();
+hb.onclick=()=>{if(hv.paused){userPaused=false;tryPlay(hv)}else{userPaused=true;hv.pause()}};
+
+/* lazy section videos: load when near, play only while visible */
+const vids=[...document.querySelectorAll('video[data-src]')];
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+ if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.addEventListener('playing',()=>v.classList.add('on'),{once:true})}if(!userPaused)tryPlay(v)}
+ else if(v.src&&!v.paused)v.pause()}),{rootMargin:'120px 0px',threshold:.25});
+if(!still)vids.forEach(v=>vio.observe(v));
+hb.addEventListener('click',()=>{vids.forEach(v=>{if(userPaused&&v.src)v.pause()})});
+
+/* reveal */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>still?el.classList.add('in'):rio.observe(el));
+
+/* stat counters */
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,n=+b.dataset.n,s=b.dataset.s||'';sio.unobserve(b);
+ if(still){b.textContent=n+s;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(b=>sio.observe(b));
+
+/* calculator */
+const peso=n=>'₱'+Math.round(n).toLocaleString('en-PH');
+function calc(){
+ const bill=+$('#bill').value,rate=Math.max(1,+$('#rate').value||12),share=+$('#use').value,hyb=+$('#type').value;
+ $('#billOut').textContent=peso(bill);
+ const kwh=bill/rate;                       // monthly use
+ let kwp=Math.max(1.5,Math.round((kwh*share)/(30*4)*2)/2); // cover daytime share
+ const panels=Math.ceil(kwp*1000/580);
+ kwp=Math.round(panels*0.58*10)/10;
+ const gen=kwp*4*30;                        // kWh per month
+ const save=Math.min(bill*0.95,gen*rate*0.85);
+ const perK=hyb?75000:52000;
+ const cost=kwp*perK;
+ const pay=cost/(save*12);
+ $('#save').textContent=peso(save);
+ const pct=Math.round(save/bill*100);
+ $('#barI').style.width=pct+'%';$('#barTx').textContent=pct+'% of your current bill';
+ $('#kwp').textContent=kwp.toFixed(1)+' kWp';
+ $('#pan').textContent=panels;
+ $('#cost').textContent=peso(cost*0.9)+'–'+peso(cost*1.1).replace('₱','');
+ $('#pay').textContent=pay.toFixed(1)+' yrs';
+ $('#roof').textContent=Math.round(panels*2.7)+' m²';
+ $('#co2').textContent=(gen*12*0.7/1000).toFixed(1)+' t';
+ $('#formBill').value=bill;
+}
+['bill','rate','use','type'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
+
+/* demo form */
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ const miss=[...f.querySelectorAll('[required]')].filter(i=>!i.value.trim());
+ f.querySelectorAll('[required]').forEach(i=>i.style.borderColor=i.value.trim()?'':'#d9534f');
+ if(miss.length){miss[0].focus();return}
+ $('#done').style.display='block';f.querySelectorAll('input,textarea').forEach(i=>{if(i.id!=='formBill')i.value=''})});
+</script>
+</body>
+</html>
